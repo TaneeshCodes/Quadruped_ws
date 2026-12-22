@@ -1,0 +1,7 @@
+Metadata-Version: 2.1
+Name: dingo-servo-interfacing
+Version: 0.1.0
+Summary: Dingo quadruped servo interfacing
+Maintainer: Dingo ROS2 Migration
+Maintainer-email: maintainer@example.com
+License: TODO

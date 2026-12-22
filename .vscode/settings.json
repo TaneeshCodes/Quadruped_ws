@@ -1,0 +1,42 @@
+{
+    "python.autoComplete.extraPaths": [
+        "/home/arc/dingo_ws/build/dingo/src",
+        "/home/arc/dingo_ws/install/dingo/lib/python3.12/site-packages",
+        "/home/arc/dingo_ws/build/dingo_input_interfacing/src",
+        "/home/arc/dingo_ws/install/dingo_input_interfacing/lib/python3.12/site-packages",
+        "/home/arc/dingo_ws/build/dingo_control/src",
+        "/home/arc/dingo_ws/install/dingo_control/lib/python3.12/site-packages",
+        "/home/arc/dingo_ws/build/dingo_utilities/src",
+        "/home/arc/dingo_ws/install/dingo_utilities/lib/python3.12/site-packages",
+        "/home/arc/dingo_ws/build/dingo_servo_interfacing/src",
+        "/home/arc/dingo_ws/install/dingo_servo_interfacing/lib/python3.12/site-packages",
+        "/home/arc/dingo_ws/install/dingo_peripheral_interfacing/lib/python3.12/site-packages",
+        "/home/arc/dingo_ws/install/dingo_interfaces/lib/python3.12/site-packages",
+        "/opt/ros/jazzy/opt/gz_sim_vendor/lib/python",
+        "/opt/ros/jazzy/opt/sdformat_vendor/lib/python",
+        "/opt/ros/jazzy/opt/gz_transport_vendor/lib/python",
+        "/opt/ros/jazzy/opt/gz_msgs_vendor/lib/python",
+        "/opt/ros/jazzy/opt/gz_math_vendor/lib/python",
+        "/opt/ros/jazzy/lib/python3.12/site-packages"
+    ],
+    "python.analysis.extraPaths": [
+        "/home/arc/dingo_ws/build/dingo/src",
+        "/home/arc/dingo_ws/install/dingo/lib/python3.12/site-packages",
+        "/home/arc/dingo_ws/build/dingo_input_interfacing/src",
+        "/home/arc/dingo_ws/install/dingo_input_interfacing/lib/python3.12/site-packages",
+        "/home/arc/dingo_ws/build/dingo_control/src",
+        "/home/arc/dingo_ws/install/dingo_control/lib/python3.12/site-packages",
+        "/home/arc/dingo_ws/build/dingo_utilities/src",
+        "/home/arc/dingo_ws/install/dingo_utilities/lib/python3.12/site-packages",
+        "/home/arc/dingo_ws/build/dingo_servo_interfacing/src",
+        "/home/arc/dingo_ws/install/dingo_servo_interfacing/lib/python3.12/site-packages",
+        "/home/arc/dingo_ws/install/dingo_peripheral_interfacing/lib/python3.12/site-packages",
+        "/home/arc/dingo_ws/install/dingo_interfaces/lib/python3.12/site-packages",
+        "/opt/ros/jazzy/opt/gz_sim_vendor/lib/python",
+        "/opt/ros/jazzy/opt/sdformat_vendor/lib/python",
+        "/opt/ros/jazzy/opt/gz_transport_vendor/lib/python",
+        "/opt/ros/jazzy/opt/gz_msgs_vendor/lib/python",
+        "/opt/ros/jazzy/opt/gz_math_vendor/lib/python",
+        "/opt/ros/jazzy/lib/python3.12/site-packages"
+    ]
+}

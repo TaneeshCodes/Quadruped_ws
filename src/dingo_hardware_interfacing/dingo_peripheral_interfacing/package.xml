@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>dingo_peripheral_interfacing</name>
+  <version>0.1.0</version>
+  <description>Dingo peripheral hardware interfaces for ROS 2</description>
+
+  <maintainer email="maintainer@example.com">Dingo Robotics</maintainer>
+  <license>TODO</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <depend>rclpy</depend>
+  <depend>std_msgs</depend>
+  <depend>dingo_interfaces</depend>
+
+  <exec_depend>python3-numpy</exec_depend>
+  <exec_depend>python3-serial</exec_depend>
+  <exec_depend>python3-rpi.gpio</exec_depend>
+  <exec_depend>python3-pil</exec_depend>
+  <exec_depend>python3-spidev</exec_depend>
+  <exec_depend>python3-adafruit-circuitpython-bno055</exec_depend>
+  <exec_depend>python3-adafruit-blinka</exec_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

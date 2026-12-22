@@ -1,0 +1,1 @@
+/home/arc/dingo_ws/build/dingo_description/ament_cmake_core/dingo_descriptionConfig-version.cmake

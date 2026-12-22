@@ -1,0 +1,1 @@
+/home/arc/dingo_ws/build/dingo_interfaces/rosidl_typesupport_introspection_c/dingo_interfaces/msg/detail/electrical_measurements__rosidl_typesupport_introspection_c.h

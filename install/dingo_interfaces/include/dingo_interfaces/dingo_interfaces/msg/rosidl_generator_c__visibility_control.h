@@ -1,0 +1,1 @@
+/home/arc/dingo_ws/build/dingo_interfaces/rosidl_generator_c/dingo_interfaces/msg/rosidl_generator_c__visibility_control.h

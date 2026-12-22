@@ -1,0 +1,13 @@
+[0.000000] (-) TimerEvent: {}
+[0.000346] (-) JobUnselected: {'identifier': 'dingo_control'}
+[0.000365] (-) JobUnselected: {'identifier': 'dingo_description'}
+[0.000376] (-) JobUnselected: {'identifier': 'dingo_gazebo'}
+[0.000385] (-) JobUnselected: {'identifier': 'dingo_input_interfacing'}
+[0.000393] (-) JobUnselected: {'identifier': 'dingo_interfaces'}
+[0.000401] (-) JobUnselected: {'identifier': 'dingo_peripheral_interfacing'}
+[0.000409] (-) JobUnselected: {'identifier': 'dingo_servo_interfacing'}
+[0.000416] (-) JobUnselected: {'identifier': 'dingo_utilities'}
+[0.000425] (dingo) JobQueued: {'identifier': 'dingo', 'dependencies': OrderedDict({'dingo_control': '/home/arc/dingo_ws/install/dingo_control', 'dingo_input_interfacing': '/home/arc/dingo_ws/install/dingo_input_interfacing', 'dingo_interfaces': '/home/arc/dingo_ws/install/dingo_interfaces', 'dingo_servo_interfacing': '/home/arc/dingo_ws/install/dingo_servo_interfacing', 'dingo_utilities': '/home/arc/dingo_ws/install/dingo_utilities', 'dingo_peripheral_interfacing': '/home/arc/dingo_ws/install/dingo_peripheral_interfacing'})}
+[0.000446] (dingo) JobStarted: {'identifier': 'dingo'}
+[0.004191] (dingo) JobEnded: {'identifier': 'dingo', 'rc': 1}
+[0.014382] (-) EventReactorShutdown: {}

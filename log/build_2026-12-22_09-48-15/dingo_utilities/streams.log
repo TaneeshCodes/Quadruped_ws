@@ -1,0 +1,15 @@
+[0.687s] Invoking command in '/home/arc/dingo_ws/build/dingo_utilities': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/arc/dingo_ws/build/dingo_utilities/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/arc/dingo_ws/install/dingo_utilities/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/arc/dingo_ws/build/dingo_utilities/build --no-deps symlink_data
+[0.848s] running develop
+[0.945s] running egg_info
+[0.954s] writing src/dingo_utilities.egg-info/PKG-INFO
+[0.954s] writing dependency_links to src/dingo_utilities.egg-info/dependency_links.txt
+[0.954s] writing requirements to src/dingo_utilities.egg-info/requires.txt
+[0.954s] writing top-level names to src/dingo_utilities.egg-info/top_level.txt
+[0.973s] reading manifest file 'src/dingo_utilities.egg-info/SOURCES.txt'
+[0.973s] writing manifest file 'src/dingo_utilities.egg-info/SOURCES.txt'
+[0.983s] running build_ext
+[0.983s] Creating /home/arc/dingo_ws/install/dingo_utilities/lib/python3.12/site-packages/dingo-utilities.egg-link (link to src)
+[0.983s] 
+[0.983s] Installed /home/arc/dingo_ws/build/dingo_utilities/src
+[0.983s] running symlink_data
+[1.006s] Invoked command in '/home/arc/dingo_ws/build/dingo_utilities' returned '0': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/arc/dingo_ws/build/dingo_utilities/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/arc/dingo_ws/install/dingo_utilities/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/arc/dingo_ws/build/dingo_utilities/build --no-deps symlink_data

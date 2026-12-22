@@ -1,0 +1,6 @@
+Metadata-Version: 2.1
+Name: dingo-control
+Version: 0.0.1
+Summary: Locomotion and kinematics control for Dingo quadruped
+Maintainer: Dingo ROS2 Migration
+License: TODO

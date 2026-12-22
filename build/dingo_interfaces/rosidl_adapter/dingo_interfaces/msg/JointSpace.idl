@@ -1,0 +1,22 @@
+// generated from rosidl_adapter/resource/msg.idl.em
+// with input from dingo_interfaces/msg/JointSpace.msg
+// generated code does not contain a copyright notice
+
+#include "dingo_interfaces/msg/Angle.idl"
+#include "std_msgs/msg/Header.idl"
+
+module dingo_interfaces {
+  module msg {
+    struct JointSpace {
+      std_msgs::msg::Header header;
+
+      dingo_interfaces::msg::Angle fl_foot;
+
+      dingo_interfaces::msg::Angle fr_foot;
+
+      dingo_interfaces::msg::Angle rl_foot;
+
+      dingo_interfaces::msg::Angle rr_foot;
+    };
+  };
+};

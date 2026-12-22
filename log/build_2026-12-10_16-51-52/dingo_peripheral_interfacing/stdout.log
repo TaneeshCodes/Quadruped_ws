@@ -1,0 +1,33 @@
+-- Found ament_cmake: 2.5.7 (/opt/ros/jazzy/share/ament_cmake/cmake)
+-- Override CMake install command with custom implementation using symlinks instead of copying resources
+-- Configuring done (0.3s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/arc/dingo_ws/build/dingo_peripheral_interfacing
+-- Install configuration: ""
+-- Execute custom install script
+-- Symlinking: /home/arc/dingo_ws/install/dingo_peripheral_interfacing/share/dingo_peripheral_interfacing/launch/LCD_service.launch
+-- Symlinking: /home/arc/dingo_ws/install/dingo_peripheral_interfacing/share/dingo_peripheral_interfacing/lib/emptybatterystatus_white.png
+-- Symlinking: /home/arc/dingo_ws/install/dingo_peripheral_interfacing/lib/dingo_peripheral_interfacing/battery_voltage_checking.py
+-- Symlinking: /home/arc/dingo_ws/install/dingo_peripheral_interfacing/lib/dingo_peripheral_interfacing/dingo_lcd_interfacing.py
+-- Symlinking: /home/arc/dingo_ws/install/dingo_peripheral_interfacing/lib/dingo_peripheral_interfacing/LCD_1inch47.py
+-- Symlinking: /home/arc/dingo_ws/install/dingo_peripheral_interfacing/lib/dingo_peripheral_interfacing/lcdconfig.py
+-- Symlinking: /home/arc/dingo_ws/install/dingo_peripheral_interfacing/share/ament_index/resource_index/package_run_dependencies/dingo_peripheral_interfacing
+-- Symlinking: /home/arc/dingo_ws/install/dingo_peripheral_interfacing/share/ament_index/resource_index/parent_prefix_path/dingo_peripheral_interfacing
+-- Symlinking: /home/arc/dingo_ws/install/dingo_peripheral_interfacing/share/dingo_peripheral_interfacing/environment/ament_prefix_path.sh
+-- Symlinking: /home/arc/dingo_ws/install/dingo_peripheral_interfacing/share/dingo_peripheral_interfacing/environment/ament_prefix_path.dsv
+-- Symlinking: /home/arc/dingo_ws/install/dingo_peripheral_interfacing/share/dingo_peripheral_interfacing/environment/path.sh
+-- Symlinking: /home/arc/dingo_ws/install/dingo_peripheral_interfacing/share/dingo_peripheral_interfacing/environment/path.dsv
+-- Symlinking: /home/arc/dingo_ws/install/dingo_peripheral_interfacing/share/dingo_peripheral_interfacing/local_setup.bash
+-- Symlinking: /home/arc/dingo_ws/install/dingo_peripheral_interfacing/share/dingo_peripheral_interfacing/local_setup.sh
+-- Symlinking: /home/arc/dingo_ws/install/dingo_peripheral_interfacing/share/dingo_peripheral_interfacing/local_setup.zsh
+-- Symlinking: /home/arc/dingo_ws/install/dingo_peripheral_interfacing/share/dingo_peripheral_interfacing/local_setup.dsv
+-- Symlinking: /home/arc/dingo_ws/install/dingo_peripheral_interfacing/share/dingo_peripheral_interfacing/package.dsv
+-- Symlinking: /home/arc/dingo_ws/install/dingo_peripheral_interfacing/share/ament_index/resource_index/packages/dingo_peripheral_interfacing
+-- Symlinking: /home/arc/dingo_ws/install/dingo_peripheral_interfacing/share/dingo_peripheral_interfacing/cmake/dingo_peripheral_interfacingConfig.cmake
+-- Symlinking: /home/arc/dingo_ws/install/dingo_peripheral_interfacing/share/dingo_peripheral_interfacing/cmake/dingo_peripheral_interfacingConfig-version.cmake
+-- Symlinking: /home/arc/dingo_ws/install/dingo_peripheral_interfacing/share/dingo_peripheral_interfacing/package.xml
+-- Up-to-date: /home/arc/dingo_ws/install/dingo_peripheral_interfacing/lib/python3.12/site-packages/dingo_peripheral_interfacing
+-- Up-to-date: /home/arc/dingo_ws/install/dingo_peripheral_interfacing/lib/python3.12/site-packages/dingo_peripheral_interfacing/imu_test.py
+-- Up-to-date: /home/arc/dingo_ws/install/dingo_peripheral_interfacing/lib/python3.12/site-packages/dingo_peripheral_interfacing/__pycache__
+-- Up-to-date: /home/arc/dingo_ws/install/dingo_peripheral_interfacing/lib/python3.12/site-packages/dingo_peripheral_interfacing/__init__.py
+-- Installing: /home/arc/dingo_ws/install/dingo_peripheral_interfacing/lib/python3.12/site-packages/dingo_peripheral_interfacing/IMU.py

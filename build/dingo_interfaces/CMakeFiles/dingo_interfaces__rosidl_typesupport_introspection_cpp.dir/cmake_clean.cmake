@@ -1,0 +1,25 @@
+file(REMOVE_RECURSE
+  "CMakeFiles/dingo_interfaces__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/dingo_interfaces/msg/detail/angle__type_support.cpp.o"
+  "CMakeFiles/dingo_interfaces__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/dingo_interfaces/msg/detail/angle__type_support.cpp.o.d"
+  "CMakeFiles/dingo_interfaces__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/dingo_interfaces/msg/detail/electrical_measurements__type_support.cpp.o"
+  "CMakeFiles/dingo_interfaces__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/dingo_interfaces/msg/detail/electrical_measurements__type_support.cpp.o.d"
+  "CMakeFiles/dingo_interfaces__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/dingo_interfaces/msg/detail/joint_space__type_support.cpp.o"
+  "CMakeFiles/dingo_interfaces__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/dingo_interfaces/msg/detail/joint_space__type_support.cpp.o.d"
+  "CMakeFiles/dingo_interfaces__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/dingo_interfaces/msg/detail/task_space__type_support.cpp.o"
+  "CMakeFiles/dingo_interfaces__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/dingo_interfaces/msg/detail/task_space__type_support.cpp.o.d"
+  "libdingo_interfaces__rosidl_typesupport_introspection_cpp.pdb"
+  "libdingo_interfaces__rosidl_typesupport_introspection_cpp.so"
+  "rosidl_typesupport_introspection_cpp/dingo_interfaces/msg/detail/angle__rosidl_typesupport_introspection_cpp.hpp"
+  "rosidl_typesupport_introspection_cpp/dingo_interfaces/msg/detail/angle__type_support.cpp"
+  "rosidl_typesupport_introspection_cpp/dingo_interfaces/msg/detail/electrical_measurements__rosidl_typesupport_introspection_cpp.hpp"
+  "rosidl_typesupport_introspection_cpp/dingo_interfaces/msg/detail/electrical_measurements__type_support.cpp"
+  "rosidl_typesupport_introspection_cpp/dingo_interfaces/msg/detail/joint_space__rosidl_typesupport_introspection_cpp.hpp"
+  "rosidl_typesupport_introspection_cpp/dingo_interfaces/msg/detail/joint_space__type_support.cpp"
+  "rosidl_typesupport_introspection_cpp/dingo_interfaces/msg/detail/task_space__rosidl_typesupport_introspection_cpp.hpp"
+  "rosidl_typesupport_introspection_cpp/dingo_interfaces/msg/detail/task_space__type_support.cpp"
+)
+
+# Per-language clean rules from dependency scanning.
+foreach(lang CXX)
+  include(CMakeFiles/dingo_interfaces__rosidl_typesupport_introspection_cpp.dir/cmake_clean_${lang}.cmake OPTIONAL)
+endforeach()

@@ -1,0 +1,45 @@
+-- The C compiler identification is GNU 13.3.0
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found ament_cmake: 2.5.7 (/opt/ros/jazzy/share/ament_cmake/cmake)
+-- Found Python3: /usr/bin/python3 (found version "3.12.3") found components: Interpreter 
+-- Configuring done (0.5s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/arc/dingo_ws/build/dingo_peripheral_interfacing
+-- Install configuration: ""
+-- Installing: /home/arc/dingo_ws/install/dingo_peripheral_interfacing/share/dingo_peripheral_interfacing/launch
+-- Installing: /home/arc/dingo_ws/install/dingo_peripheral_interfacing/share/dingo_peripheral_interfacing/launch/LCD_service.launch
+-- Installing: /home/arc/dingo_ws/install/dingo_peripheral_interfacing/share/dingo_peripheral_interfacing/lib
+-- Installing: /home/arc/dingo_ws/install/dingo_peripheral_interfacing/share/dingo_peripheral_interfacing/lib/emptybatterystatus_white.png
+-- Installing: /home/arc/dingo_ws/install/dingo_peripheral_interfacing/lib/dingo_peripheral_interfacing/battery_voltage_checking.py
+-- Installing: /home/arc/dingo_ws/install/dingo_peripheral_interfacing/lib/dingo_peripheral_interfacing/dingo_lcd_interfacing.py
+-- Installing: /home/arc/dingo_ws/install/dingo_peripheral_interfacing/lib/dingo_peripheral_interfacing/LCD_1inch47.py
+-- Installing: /home/arc/dingo_ws/install/dingo_peripheral_interfacing/lib/dingo_peripheral_interfacing/lcdconfig.py
+-- Installing: /home/arc/dingo_ws/install/dingo_peripheral_interfacing/lib/python3.12/site-packages/dingo_peripheral_interfacing
+-- Installing: /home/arc/dingo_ws/install/dingo_peripheral_interfacing/lib/python3.12/site-packages/dingo_peripheral_interfacing/imu_test.py
+-- Installing: /home/arc/dingo_ws/install/dingo_peripheral_interfacing/lib/python3.12/site-packages/dingo_peripheral_interfacing/__init__.py
+-- Installing: /home/arc/dingo_ws/install/dingo_peripheral_interfacing/lib/python3.12/site-packages/dingo_peripheral_interfacing/IMU.py
+-- Installing: /home/arc/dingo_ws/install/dingo_peripheral_interfacing/share/ament_index/resource_index/package_run_dependencies/dingo_peripheral_interfacing
+-- Installing: /home/arc/dingo_ws/install/dingo_peripheral_interfacing/share/ament_index/resource_index/parent_prefix_path/dingo_peripheral_interfacing
+-- Installing: /home/arc/dingo_ws/install/dingo_peripheral_interfacing/share/dingo_peripheral_interfacing/environment/ament_prefix_path.sh
+-- Installing: /home/arc/dingo_ws/install/dingo_peripheral_interfacing/share/dingo_peripheral_interfacing/environment/ament_prefix_path.dsv
+-- Installing: /home/arc/dingo_ws/install/dingo_peripheral_interfacing/share/dingo_peripheral_interfacing/environment/path.sh
+-- Installing: /home/arc/dingo_ws/install/dingo_peripheral_interfacing/share/dingo_peripheral_interfacing/environment/path.dsv
+-- Installing: /home/arc/dingo_ws/install/dingo_peripheral_interfacing/share/dingo_peripheral_interfacing/local_setup.bash
+-- Installing: /home/arc/dingo_ws/install/dingo_peripheral_interfacing/share/dingo_peripheral_interfacing/local_setup.sh
+-- Installing: /home/arc/dingo_ws/install/dingo_peripheral_interfacing/share/dingo_peripheral_interfacing/local_setup.zsh
+-- Installing: /home/arc/dingo_ws/install/dingo_peripheral_interfacing/share/dingo_peripheral_interfacing/local_setup.dsv
+-- Installing: /home/arc/dingo_ws/install/dingo_peripheral_interfacing/share/dingo_peripheral_interfacing/package.dsv
+-- Installing: /home/arc/dingo_ws/install/dingo_peripheral_interfacing/share/ament_index/resource_index/packages/dingo_peripheral_interfacing
+-- Installing: /home/arc/dingo_ws/install/dingo_peripheral_interfacing/share/dingo_peripheral_interfacing/cmake/dingo_peripheral_interfacingConfig.cmake
+-- Installing: /home/arc/dingo_ws/install/dingo_peripheral_interfacing/share/dingo_peripheral_interfacing/cmake/dingo_peripheral_interfacingConfig-version.cmake
+-- Installing: /home/arc/dingo_ws/install/dingo_peripheral_interfacing/share/dingo_peripheral_interfacing/package.xml

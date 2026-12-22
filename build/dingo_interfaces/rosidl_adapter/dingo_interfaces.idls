@@ -1,0 +1,4 @@
+/home/arc/dingo_ws/build/dingo_interfaces/rosidl_adapter/dingo_interfaces:msg/Angle.idl
+/home/arc/dingo_ws/build/dingo_interfaces/rosidl_adapter/dingo_interfaces:msg/JointSpace.idl
+/home/arc/dingo_ws/build/dingo_interfaces/rosidl_adapter/dingo_interfaces:msg/TaskSpace.idl
+/home/arc/dingo_ws/build/dingo_interfaces/rosidl_adapter/dingo_interfaces:msg/ElectricalMeasurements.idl

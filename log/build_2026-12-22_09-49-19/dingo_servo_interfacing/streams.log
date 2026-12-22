@@ -1,0 +1,17 @@
+[0.590s] Invoking command in '/home/arc/dingo_ws/build/dingo_servo_interfacing': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/arc/dingo_ws/build/dingo_servo_interfacing/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/arc/dingo_ws/install/dingo_servo_interfacing/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/arc/dingo_ws/build/dingo_servo_interfacing/build --no-deps symlink_data
+[0.757s] running develop
+[0.855s] running egg_info
+[0.864s] writing src/dingo_servo_interfacing.egg-info/PKG-INFO
+[0.865s] writing dependency_links to src/dingo_servo_interfacing.egg-info/dependency_links.txt
+[0.865s] writing requirements to src/dingo_servo_interfacing.egg-info/requires.txt
+[0.865s] writing top-level names to src/dingo_servo_interfacing.egg-info/top_level.txt
+[0.883s] reading manifest file 'src/dingo_servo_interfacing.egg-info/SOURCES.txt'
+[0.883s] writing manifest file 'src/dingo_servo_interfacing.egg-info/SOURCES.txt'
+[0.893s] running build_ext
+[0.893s] Creating /home/arc/dingo_ws/install/dingo_servo_interfacing/lib/python3.12/site-packages/dingo-servo-interfacing.egg-link (link to src)
+[0.893s] 
+[0.893s] Installed /home/arc/dingo_ws/build/dingo_servo_interfacing/src
+[0.893s] running symlink_data
+[0.893s] error: [Errno 17] File exists: '/home/arc/dingo_ws/build/dingo_servo_interfacing/resource/dingo_servo_interfacing' -> '/home/arc/dingo_ws/install/dingo_servo_interfacing/share/ament_index/resource_index/packages/dingo_servo_interfacing'
+[0.893s] symbolically linking /home/arc/dingo_ws/build/dingo_servo_interfacing/resource/dingo_servo_interfacing -> /home/arc/dingo_ws/install/dingo_servo_interfacing/share/ament_index/resource_index/packages
+[0.910s] Invoked command in '/home/arc/dingo_ws/build/dingo_servo_interfacing' returned '1': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/arc/dingo_ws/build/dingo_servo_interfacing/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/arc/dingo_ws/install/dingo_servo_interfacing/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/arc/dingo_ws/build/dingo_servo_interfacing/build --no-deps symlink_data

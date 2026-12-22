@@ -1,0 +1,14 @@
+{
+	"backtraceGraph" : 
+	{
+		"commands" : [],
+		"files" : [],
+		"nodes" : []
+	},
+	"installers" : [],
+	"paths" : 
+	{
+		"build" : "dingo_interfaces__py",
+		"source" : "/home/arc/dingo_ws/build/dingo_interfaces/dingo_interfaces__py"
+	}
+}

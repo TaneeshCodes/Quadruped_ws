@@ -1,0 +1,1 @@
+/home/arc/dingo_ws/src/dingo_hardware_interfacing/dingo_peripheral_interfacing/scripts/lcdconfig.py

@@ -1,0 +1,1 @@
+ament_cmake_symlink_install_targets("TARGET_FILES" "/home/arc/dingo_ws/build/dingo_interfaces/rosidl_generator_py/dingo_interfaces/dingo_interfaces_s__rosidl_typesupport_fastrtps_c.so" "TARGETS" "dingo_interfaces_s__rosidl_typesupport_fastrtps_c" "DESTINATION" "lib/python3.12/site-packages/dingo_interfaces")

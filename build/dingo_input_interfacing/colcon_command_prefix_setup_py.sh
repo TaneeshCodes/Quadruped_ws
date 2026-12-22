@@ -1,0 +1,4 @@
+# generated from colcon_core/shell/template/command_prefix.sh.em
+. "/home/arc/dingo_ws/install/dingo_interfaces/share/dingo_interfaces/package.sh"
+. "/home/arc/dingo_ws/install/dingo_utilities/share/dingo_utilities/package.sh"
+. "/home/arc/dingo_ws/install/dingo_control/share/dingo_control/package.sh"

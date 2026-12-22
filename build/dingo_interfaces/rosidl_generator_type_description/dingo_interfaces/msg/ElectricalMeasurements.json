@@ -1,0 +1,36 @@
+{
+  "type_description_msg": {
+    "type_description": {
+      "type_name": "dingo_interfaces/msg/ElectricalMeasurements",
+      "fields": [
+        {
+          "name": "battery_voltage_level",
+          "type": {
+            "type_id": 10,
+            "capacity": 0,
+            "string_capacity": 0,
+            "nested_type_name": ""
+          },
+          "default_value": ""
+        },
+        {
+          "name": "servo_buck_voltage_level",
+          "type": {
+            "type_id": 10,
+            "capacity": 0,
+            "string_capacity": 0,
+            "nested_type_name": ""
+          },
+          "default_value": ""
+        }
+      ]
+    },
+    "referenced_type_descriptions": []
+  },
+  "type_hashes": [
+    {
+      "type_name": "dingo_interfaces/msg/ElectricalMeasurements",
+      "hash_string": "RIHS01_9ce6daedc05104363a03d2e484d544f1f8cbadd1f529bd8b2a567fdb3c1fb4e7"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+/home/arc/dingo_ws/build/dingo_interfaces/ament_cmake_core/dingo_interfacesConfig-version.cmake

@@ -1,0 +1,296 @@
+[0.006s] Invoking command in '/home/arc/dingo_ws/build/dingo_interfaces': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake /home/arc/dingo_ws/src/dingo_interfaces -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/home/arc/dingo_ws/install/dingo_interfaces
+[0.057s] -- The C compiler identification is GNU 13.3.0
+[0.096s] -- The CXX compiler identification is GNU 13.3.0
+[0.109s] -- Detecting C compiler ABI info
+[0.170s] -- Detecting C compiler ABI info - done
+[0.174s] -- Check for working C compiler: /usr/bin/cc - skipped
+[0.175s] -- Detecting C compile features
+[0.175s] -- Detecting C compile features - done
+[0.182s] -- Detecting CXX compiler ABI info
+[0.243s] -- Detecting CXX compiler ABI info - done
+[0.248s] -- Check for working CXX compiler: /usr/bin/c++ - skipped
+[0.249s] -- Detecting CXX compile features
+[0.249s] -- Detecting CXX compile features - done
+[0.261s] -- Found ament_cmake: 2.5.7 (/opt/ros/jazzy/share/ament_cmake/cmake)
+[0.355s] -- Found Python3: /usr/bin/python3 (found version "3.12.3") found components: Interpreter 
+[0.395s] -- Override CMake install command with custom implementation using symlinks instead of copying resources
+[0.435s] -- Found rosidl_default_generators: 1.6.1 (/opt/ros/jazzy/share/rosidl_default_generators/cmake)
+[0.441s] -- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+[0.487s] -- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+[0.531s] -- Found rosidl_adapter: 4.6.10 (/opt/ros/jazzy/share/rosidl_adapter/cmake)
+[0.534s] -- Found std_msgs: 5.3.8 (/opt/ros/jazzy/share/std_msgs/cmake)
+[0.559s] -- Found geometry_msgs: 5.3.8 (/opt/ros/jazzy/share/geometry_msgs/cmake)
+[0.927s] -- Found ament_cmake_ros: 0.12.2 (/opt/ros/jazzy/share/ament_cmake_ros/cmake)
+[1.222s] -- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+[1.607s] -- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+[1.610s] -- Found python_cmake_module: 0.11.1 (/opt/ros/jazzy/share/python_cmake_module/cmake)
+[1.689s] -- Found PythonExtra: /usr/bin/python3  
+[1.938s] -- Found Python3: /usr/bin/python3 (found version "3.12.3") found components: Interpreter Development NumPy Development.Module Development.Embed 
+[2.003s] -- Found Python3: /usr/bin/python3 (found version "3.12.3") found components: Interpreter 
+[2.010s] -- Configuring done (2.0s)
+[2.035s] -- Generating done (0.0s)
+[2.041s] -- Build files have been written to: /home/arc/dingo_ws/build/dingo_interfaces
+[2.050s] Invoked command in '/home/arc/dingo_ws/build/dingo_interfaces' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake /home/arc/dingo_ws/src/dingo_interfaces -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/home/arc/dingo_ws/install/dingo_interfaces
+[2.050s] Invoking command in '/home/arc/dingo_ws/build/dingo_interfaces': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/arc/dingo_ws/build/dingo_interfaces -- -j24 -l24
+[2.085s] [  1%] [34m[1mGenerating Rust code for ROS interfaces[0m
+[2.087s] [  3%] [34m[1mGenerating type hashes for ROS interfaces[0m
+[2.091s] [  3%] Built target ament_cmake_python_symlink_dingo_interfaces
+[2.200s] running egg_info
+[2.200s] creating dingo_interfaces.egg-info
+[2.209s] writing dingo_interfaces.egg-info/PKG-INFO
+[2.209s] writing dependency_links to dingo_interfaces.egg-info/dependency_links.txt
+[2.209s] writing top-level names to dingo_interfaces.egg-info/top_level.txt
+[2.209s] writing manifest file 'dingo_interfaces.egg-info/SOURCES.txt'
+[2.213s] [  3%] Built target dingo_interfaces__rosidl_generator_type_description
+[2.219s] [  3%] Built target dingo_interfaces__rs
+[2.221s] [  4%] [34m[1mGenerating C code for ROS interfaces[0m
+[2.229s] [  6%] [34m[1mGenerating C++ code for ROS interfaces[0m
+[2.236s] reading manifest file 'dingo_interfaces.egg-info/SOURCES.txt'
+[2.236s] writing manifest file 'dingo_interfaces.egg-info/SOURCES.txt'
+[2.255s] [  6%] Built target ament_cmake_python_build_dingo_interfaces_egg
+[2.404s] [  6%] Built target dingo_interfaces__cpp
+[2.440s] [  7%] [32mBuilding C object CMakeFiles/dingo_interfaces__rosidl_generator_c.dir/rosidl_generator_c/dingo_interfaces/msg/detail/angle__description.c.o[0m
+[2.441s] [ 10%] [32mBuilding C object CMakeFiles/dingo_interfaces__rosidl_generator_c.dir/rosidl_generator_c/dingo_interfaces/msg/detail/angle__type_support.c.o[0m
+[2.441s] [ 10%] [32mBuilding C object CMakeFiles/dingo_interfaces__rosidl_generator_c.dir/rosidl_generator_c/dingo_interfaces/msg/detail/joint_space__description.c.o[0m
+[2.441s] [ 12%] [32mBuilding C object CMakeFiles/dingo_interfaces__rosidl_generator_c.dir/rosidl_generator_c/dingo_interfaces/msg/detail/joint_space__functions.c.o[0m
+[2.441s] [ 20%] [32mBuilding C object CMakeFiles/dingo_interfaces__rosidl_generator_c.dir/rosidl_generator_c/dingo_interfaces/msg/detail/angle__functions.c.o[0m
+[2.441s] [ 20%] [32mBuilding C object CMakeFiles/dingo_interfaces__rosidl_generator_c.dir/rosidl_generator_c/dingo_interfaces/msg/detail/joint_space__type_support.c.o[0m
+[2.441s] [ 20%] [32mBuilding C object CMakeFiles/dingo_interfaces__rosidl_generator_c.dir/rosidl_generator_c/dingo_interfaces/msg/detail/task_space__description.c.o[0m
+[2.441s] [ 20%] [32mBuilding C object CMakeFiles/dingo_interfaces__rosidl_generator_c.dir/rosidl_generator_c/dingo_interfaces/msg/detail/task_space__type_support.c.o[0m
+[2.441s] [ 20%] [32mBuilding C object CMakeFiles/dingo_interfaces__rosidl_generator_c.dir/rosidl_generator_c/dingo_interfaces/msg/detail/task_space__functions.c.o[0m
+[2.442s] [ 21%] [32mBuilding C object CMakeFiles/dingo_interfaces__rosidl_generator_c.dir/rosidl_generator_c/dingo_interfaces/msg/detail/electrical_measurements__functions.c.o[0m
+[2.442s] [ 24%] [32mBuilding C object CMakeFiles/dingo_interfaces__rosidl_generator_c.dir/rosidl_generator_c/dingo_interfaces/msg/detail/electrical_measurements__type_support.c.o[0m
+[2.442s] [ 24%] [32mBuilding C object CMakeFiles/dingo_interfaces__rosidl_generator_c.dir/rosidl_generator_c/dingo_interfaces/msg/detail/electrical_measurements__description.c.o[0m
+[2.484s] [ 26%] [32m[1mLinking C shared library libdingo_interfaces__rosidl_generator_c.so[0m
+[2.517s] [ 26%] Built target dingo_interfaces__rosidl_generator_c
+[2.524s] [ 27%] [34m[1mGenerating C type support dispatch for ROS interfaces[0m
+[2.524s] [ 33%] [34m[1mGenerating C introspection for ROS interfaces[0m
+[2.524s] [ 33%] [34m[1mGenerating C++ type support dispatch for ROS interfaces[0m
+[2.524s] [ 33%] [34m[1mGenerating C type support for eProsima Fast-RTPS[0m
+[2.525s] [ 33%] [34m[1mGenerating C++ type support for eProsima Fast-RTPS[0m
+[2.525s] [ 35%] [34m[1mGenerating C++ introspection for ROS interfaces[0m
+[2.673s] [ 36%] [32mBuilding CXX object CMakeFiles/dingo_interfaces__rosidl_typesupport_c.dir/rosidl_typesupport_c/dingo_interfaces/msg/task_space__type_support.cpp.o[0m
+[2.673s] [ 38%] [32mBuilding CXX object CMakeFiles/dingo_interfaces__rosidl_typesupport_c.dir/rosidl_typesupport_c/dingo_interfaces/msg/joint_space__type_support.cpp.o[0m
+[2.673s] [ 40%] [32mBuilding CXX object CMakeFiles/dingo_interfaces__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/dingo_interfaces/msg/joint_space__type_support.cpp.o[0m
+[2.674s] [ 41%] [32mBuilding CXX object CMakeFiles/dingo_interfaces__rosidl_typesupport_c.dir/rosidl_typesupport_c/dingo_interfaces/msg/angle__type_support.cpp.o[0m
+[2.674s] [ 44%] [32mBuilding CXX object CMakeFiles/dingo_interfaces__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/dingo_interfaces/msg/task_space__type_support.cpp.o[0m
+[2.674s] [ 44%] [32mBuilding CXX object CMakeFiles/dingo_interfaces__rosidl_typesupport_c.dir/rosidl_typesupport_c/dingo_interfaces/msg/electrical_measurements__type_support.cpp.o[0m
+[2.674s] [ 46%] [32mBuilding CXX object CMakeFiles/dingo_interfaces__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/dingo_interfaces/msg/electrical_measurements__type_support.cpp.o[0m
+[2.677s] [ 47%] [32mBuilding CXX object CMakeFiles/dingo_interfaces__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/dingo_interfaces/msg/angle__type_support.cpp.o[0m
+[2.689s] [ 50%] [32mBuilding CXX object CMakeFiles/dingo_interfaces__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/dingo_interfaces/msg/detail/task_space__type_support.cpp.o[0m
+[2.689s] [ 50%] [32mBuilding CXX object CMakeFiles/dingo_interfaces__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/dingo_interfaces/msg/detail/angle__type_support.cpp.o[0m
+[2.689s] [ 52%] [32mBuilding CXX object CMakeFiles/dingo_interfaces__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/dingo_interfaces/msg/detail/electrical_measurements__type_support.cpp.o[0m
+[2.689s] [ 53%] [32mBuilding CXX object CMakeFiles/dingo_interfaces__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/dingo_interfaces/msg/detail/joint_space__type_support.cpp.o[0m
+[2.692s] [ 55%] [32mBuilding C object CMakeFiles/dingo_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/dingo_interfaces/msg/detail/joint_space__type_support.c.o[0m
+[2.694s] [ 58%] [32mBuilding C object CMakeFiles/dingo_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/dingo_interfaces/msg/detail/task_space__type_support.c.o[0m
+[2.694s] [ 58%] [32mBuilding C object CMakeFiles/dingo_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/dingo_interfaces/msg/detail/angle__type_support.c.o[0m
+[2.694s] [ 60%] [32mBuilding C object CMakeFiles/dingo_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/dingo_interfaces/msg/detail/electrical_measurements__type_support.c.o[0m
+[2.713s] [ 61%] [32m[1mLinking CXX shared library libdingo_interfaces__rosidl_typesupport_c.so[0m
+[2.725s] [ 63%] [32m[1mLinking C shared library libdingo_interfaces__rosidl_typesupport_introspection_c.so[0m
+[2.731s] [ 64%] [32mBuilding CXX object CMakeFiles/dingo_interfaces__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/dingo_interfaces/msg/detail/dds_fastrtps/joint_space__type_support.cpp.o[0m
+[2.731s] [ 66%] [32mBuilding CXX object CMakeFiles/dingo_interfaces__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/dingo_interfaces/msg/detail/dds_fastrtps/electrical_measurements__type_support.cpp.o[0m
+[2.732s] [ 67%] [32mBuilding CXX object CMakeFiles/dingo_interfaces__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/dingo_interfaces/msg/detail/dds_fastrtps/task_space__type_support.cpp.o[0m
+[2.732s] [ 69%] [32mBuilding CXX object CMakeFiles/dingo_interfaces__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/dingo_interfaces/msg/detail/dds_fastrtps/angle__type_support.cpp.o[0m
+[2.741s] [ 70%] [32mBuilding CXX object CMakeFiles/dingo_interfaces__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/dingo_interfaces/msg/detail/joint_space__type_support_c.cpp.o[0m
+[2.743s] [ 75%] [32mBuilding CXX object CMakeFiles/dingo_interfaces__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/dingo_interfaces/msg/detail/task_space__type_support_c.cpp.o[0m
+[2.743s] [ 75%] [32mBuilding CXX object CMakeFiles/dingo_interfaces__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/dingo_interfaces/msg/detail/angle__type_support_c.cpp.o[0m
+[2.743s] [ 75%] [32mBuilding CXX object CMakeFiles/dingo_interfaces__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/dingo_interfaces/msg/detail/electrical_measurements__type_support_c.cpp.o[0m
+[2.754s] [ 75%] Built target dingo_interfaces__rosidl_typesupport_c
+[2.756s] [ 75%] Built target dingo_interfaces__rosidl_typesupport_introspection_c
+[2.905s] [ 76%] [32m[1mLinking CXX shared library libdingo_interfaces__rosidl_typesupport_cpp.so[0m
+[2.914s] [ 78%] [32m[1mLinking CXX shared library libdingo_interfaces__rosidl_typesupport_introspection_cpp.so[0m
+[2.943s] [ 78%] Built target dingo_interfaces__rosidl_typesupport_cpp
+[2.961s] [ 78%] Built target dingo_interfaces__rosidl_typesupport_introspection_cpp
+[3.028s] [ 80%] [32m[1mLinking CXX shared library libdingo_interfaces__rosidl_typesupport_fastrtps_cpp.so[0m
+[3.031s] [ 81%] [32m[1mLinking CXX shared library libdingo_interfaces__rosidl_typesupport_fastrtps_c.so[0m
+[3.068s] [ 81%] Built target dingo_interfaces__rosidl_typesupport_fastrtps_cpp
+[3.068s] [ 81%] Built target dingo_interfaces__rosidl_typesupport_fastrtps_c
+[3.083s] [ 81%] Built target dingo_interfaces
+[3.097s] [ 83%] [34m[1mGenerating Python code for ROS interfaces[0m
+[3.329s] [ 83%] Built target dingo_interfaces__py
+[3.343s] [ 84%] [32mBuilding C object CMakeFiles/dingo_interfaces__rosidl_generator_py.dir/rosidl_generator_py/dingo_interfaces/msg/_angle_s.c.o[0m
+[3.343s] [ 87%] [32mBuilding C object CMakeFiles/dingo_interfaces__rosidl_generator_py.dir/rosidl_generator_py/dingo_interfaces/msg/_joint_space_s.c.o[0m
+[3.343s] [ 87%] [32mBuilding C object CMakeFiles/dingo_interfaces__rosidl_generator_py.dir/rosidl_generator_py/dingo_interfaces/msg/_task_space_s.c.o[0m
+[3.343s] [ 89%] [32mBuilding C object CMakeFiles/dingo_interfaces__rosidl_generator_py.dir/rosidl_generator_py/dingo_interfaces/msg/_electrical_measurements_s.c.o[0m
+[3.427s] [ 90%] [32m[1mLinking C shared library libdingo_interfaces__rosidl_generator_py.so[0m
+[3.458s] [ 90%] Built target dingo_interfaces__rosidl_generator_py
+[3.472s] [ 92%] [32mBuilding C object CMakeFiles/dingo_interfaces_s__rosidl_typesupport_introspection_c.dir/rosidl_generator_py/dingo_interfaces/_dingo_interfaces_s.ep.rosidl_typesupport_introspection_c.c.o[0m
+[3.472s] [ 95%] [32mBuilding C object CMakeFiles/dingo_interfaces_s__rosidl_typesupport_fastrtps_c.dir/rosidl_generator_py/dingo_interfaces/_dingo_interfaces_s.ep.rosidl_typesupport_fastrtps_c.c.o[0m
+[3.472s] [ 95%] [32mBuilding C object CMakeFiles/dingo_interfaces_s__rosidl_typesupport_c.dir/rosidl_generator_py/dingo_interfaces/_dingo_interfaces_s.ep.rosidl_typesupport_c.c.o[0m
+[3.533s] [ 96%] [32m[1mLinking C shared module rosidl_generator_py/dingo_interfaces/dingo_interfaces_s__rosidl_typesupport_c.so[0m
+[3.534s] [ 98%] [32m[1mLinking C shared module rosidl_generator_py/dingo_interfaces/dingo_interfaces_s__rosidl_typesupport_introspection_c.so[0m
+[3.535s] [100%] [32m[1mLinking C shared module rosidl_generator_py/dingo_interfaces/dingo_interfaces_s__rosidl_typesupport_fastrtps_c.so[0m
+[3.555s] [100%] Built target dingo_interfaces_s__rosidl_typesupport_c
+[3.556s] [100%] Built target dingo_interfaces_s__rosidl_typesupport_introspection_c
+[3.557s] [100%] Built target dingo_interfaces_s__rosidl_typesupport_fastrtps_c
+[3.565s] Invoked command in '/home/arc/dingo_ws/build/dingo_interfaces' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/arc/dingo_ws/build/dingo_interfaces -- -j24 -l24
+[3.572s] Invoking command in '/home/arc/dingo_ws/build/dingo_interfaces': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/arc/dingo_ws/build/dingo_interfaces
+[3.577s] -- Install configuration: ""
+[3.578s] -- Execute custom install script
+[3.578s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/share/ament_index/resource_index/rosidl_interfaces/dingo_interfaces
+[3.584s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/share/dingo_interfaces/msg/Angle.json
+[3.590s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/share/dingo_interfaces/msg/JointSpace.json
+[3.595s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/share/dingo_interfaces/msg/TaskSpace.json
+[3.600s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/share/dingo_interfaces/msg/ElectricalMeasurements.json
+[3.607s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/include/dingo_interfaces/dingo_interfaces/msg/angle.h
+[3.612s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/include/dingo_interfaces/dingo_interfaces/msg/detail/angle__functions.h
+[3.618s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/include/dingo_interfaces/dingo_interfaces/msg/detail/angle__struct.h
+[3.624s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/include/dingo_interfaces/dingo_interfaces/msg/detail/angle__type_support.h
+[3.630s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/include/dingo_interfaces/dingo_interfaces/msg/detail/electrical_measurements__functions.h
+[3.635s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/include/dingo_interfaces/dingo_interfaces/msg/detail/electrical_measurements__struct.h
+[3.641s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/include/dingo_interfaces/dingo_interfaces/msg/detail/electrical_measurements__type_support.h
+[3.647s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/include/dingo_interfaces/dingo_interfaces/msg/detail/joint_space__functions.h
+[3.652s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/include/dingo_interfaces/dingo_interfaces/msg/detail/joint_space__struct.h
+[3.658s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/include/dingo_interfaces/dingo_interfaces/msg/detail/joint_space__type_support.h
+[3.663s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/include/dingo_interfaces/dingo_interfaces/msg/detail/task_space__functions.h
+[3.669s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/include/dingo_interfaces/dingo_interfaces/msg/detail/task_space__struct.h
+[3.674s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/include/dingo_interfaces/dingo_interfaces/msg/detail/task_space__type_support.h
+[3.680s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/include/dingo_interfaces/dingo_interfaces/msg/electrical_measurements.h
+[3.686s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/include/dingo_interfaces/dingo_interfaces/msg/joint_space.h
+[3.691s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/include/dingo_interfaces/dingo_interfaces/msg/rosidl_generator_c__visibility_control.h
+[3.697s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/include/dingo_interfaces/dingo_interfaces/msg/task_space.h
+[3.703s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/share/dingo_interfaces/environment/library_path.sh
+[3.709s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/share/dingo_interfaces/environment/library_path.dsv
+[3.714s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/include/dingo_interfaces/dingo_interfaces/msg/detail/angle__rosidl_typesupport_fastrtps_c.h
+[3.720s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/include/dingo_interfaces/dingo_interfaces/msg/detail/electrical_measurements__rosidl_typesupport_fastrtps_c.h
+[3.726s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/include/dingo_interfaces/dingo_interfaces/msg/detail/joint_space__rosidl_typesupport_fastrtps_c.h
+[3.732s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/include/dingo_interfaces/dingo_interfaces/msg/detail/task_space__rosidl_typesupport_fastrtps_c.h
+[3.737s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/include/dingo_interfaces/dingo_interfaces/msg/rosidl_typesupport_fastrtps_c__visibility_control.h
+[3.743s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/include/dingo_interfaces/dingo_interfaces/msg/detail/angle__rosidl_typesupport_introspection_c.h
+[3.749s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/include/dingo_interfaces/dingo_interfaces/msg/detail/electrical_measurements__rosidl_typesupport_introspection_c.h
+[3.755s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/include/dingo_interfaces/dingo_interfaces/msg/detail/joint_space__rosidl_typesupport_introspection_c.h
+[3.760s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/include/dingo_interfaces/dingo_interfaces/msg/detail/task_space__rosidl_typesupport_introspection_c.h
+[3.766s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/include/dingo_interfaces/dingo_interfaces/msg/rosidl_typesupport_introspection_c__visibility_control.h
+[3.772s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/include/dingo_interfaces/dingo_interfaces/msg/angle.hpp
+[3.778s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/include/dingo_interfaces/dingo_interfaces/msg/detail/angle__builder.hpp
+[3.783s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/include/dingo_interfaces/dingo_interfaces/msg/detail/angle__struct.hpp
+[3.789s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/include/dingo_interfaces/dingo_interfaces/msg/detail/angle__traits.hpp
+[3.794s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/include/dingo_interfaces/dingo_interfaces/msg/detail/angle__type_support.hpp
+[3.800s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/include/dingo_interfaces/dingo_interfaces/msg/detail/electrical_measurements__builder.hpp
+[3.806s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/include/dingo_interfaces/dingo_interfaces/msg/detail/electrical_measurements__struct.hpp
+[3.811s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/include/dingo_interfaces/dingo_interfaces/msg/detail/electrical_measurements__traits.hpp
+[3.817s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/include/dingo_interfaces/dingo_interfaces/msg/detail/electrical_measurements__type_support.hpp
+[3.823s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/include/dingo_interfaces/dingo_interfaces/msg/detail/joint_space__builder.hpp
+[3.828s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/include/dingo_interfaces/dingo_interfaces/msg/detail/joint_space__struct.hpp
+[3.834s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/include/dingo_interfaces/dingo_interfaces/msg/detail/joint_space__traits.hpp
+[3.839s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/include/dingo_interfaces/dingo_interfaces/msg/detail/joint_space__type_support.hpp
+[3.845s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/include/dingo_interfaces/dingo_interfaces/msg/detail/task_space__builder.hpp
+[3.850s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/include/dingo_interfaces/dingo_interfaces/msg/detail/task_space__struct.hpp
+[3.856s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/include/dingo_interfaces/dingo_interfaces/msg/detail/task_space__traits.hpp
+[3.861s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/include/dingo_interfaces/dingo_interfaces/msg/detail/task_space__type_support.hpp
+[3.867s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/include/dingo_interfaces/dingo_interfaces/msg/electrical_measurements.hpp
+[3.873s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/include/dingo_interfaces/dingo_interfaces/msg/joint_space.hpp
+[3.879s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/include/dingo_interfaces/dingo_interfaces/msg/rosidl_generator_cpp__visibility_control.hpp
+[3.884s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/include/dingo_interfaces/dingo_interfaces/msg/task_space.hpp
+[3.890s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/include/dingo_interfaces/dingo_interfaces/msg/detail/angle__rosidl_typesupport_fastrtps_cpp.hpp
+[3.895s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/include/dingo_interfaces/dingo_interfaces/msg/detail/electrical_measurements__rosidl_typesupport_fastrtps_cpp.hpp
+[3.901s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/include/dingo_interfaces/dingo_interfaces/msg/detail/joint_space__rosidl_typesupport_fastrtps_cpp.hpp
+[3.906s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/include/dingo_interfaces/dingo_interfaces/msg/detail/task_space__rosidl_typesupport_fastrtps_cpp.hpp
+[3.911s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/include/dingo_interfaces/dingo_interfaces/msg/rosidl_typesupport_fastrtps_cpp__visibility_control.h
+[3.917s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/include/dingo_interfaces/dingo_interfaces/msg/detail/angle__rosidl_typesupport_introspection_cpp.hpp
+[3.923s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/include/dingo_interfaces/dingo_interfaces/msg/detail/electrical_measurements__rosidl_typesupport_introspection_cpp.hpp
+[3.929s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/include/dingo_interfaces/dingo_interfaces/msg/detail/joint_space__rosidl_typesupport_introspection_cpp.hpp
+[3.934s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/include/dingo_interfaces/dingo_interfaces/msg/detail/task_space__rosidl_typesupport_introspection_cpp.hpp
+[3.940s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/share/dingo_interfaces/environment/pythonpath.sh
+[3.945s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/share/dingo_interfaces/environment/pythonpath.dsv
+[3.951s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/lib/python3.12/site-packages/dingo_interfaces-0.1.0-py3.12.egg-info/PKG-INFO
+[3.957s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/lib/python3.12/site-packages/dingo_interfaces-0.1.0-py3.12.egg-info/SOURCES.txt
+[3.962s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/lib/python3.12/site-packages/dingo_interfaces-0.1.0-py3.12.egg-info/dependency_links.txt
+[3.968s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/lib/python3.12/site-packages/dingo_interfaces-0.1.0-py3.12.egg-info/top_level.txt
+[3.974s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/lib/python3.12/site-packages/dingo_interfaces/__init__.py
+[3.980s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/lib/python3.12/site-packages/dingo_interfaces/_dingo_interfaces_s.ep.rosidl_typesupport_c.c
+[3.985s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/lib/python3.12/site-packages/dingo_interfaces/_dingo_interfaces_s.ep.rosidl_typesupport_fastrtps_c.c
+[3.991s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/lib/python3.12/site-packages/dingo_interfaces/_dingo_interfaces_s.ep.rosidl_typesupport_introspection_c.c
+[3.997s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/lib/python3.12/site-packages/dingo_interfaces/dingo_interfaces_s__rosidl_typesupport_c.so
+[4.002s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/lib/python3.12/site-packages/dingo_interfaces/dingo_interfaces_s__rosidl_typesupport_fastrtps_c.so
+[4.008s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/lib/python3.12/site-packages/dingo_interfaces/dingo_interfaces_s__rosidl_typesupport_introspection_c.so
+[4.014s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/lib/python3.12/site-packages/dingo_interfaces/msg/__init__.py
+[4.019s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/lib/python3.12/site-packages/dingo_interfaces/msg/_angle.py
+[4.025s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/lib/python3.12/site-packages/dingo_interfaces/msg/_angle_s.c
+[4.030s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/lib/python3.12/site-packages/dingo_interfaces/msg/_electrical_measurements.py
+[4.036s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/lib/python3.12/site-packages/dingo_interfaces/msg/_electrical_measurements_s.c
+[4.042s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/lib/python3.12/site-packages/dingo_interfaces/msg/_joint_space.py
+[4.048s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/lib/python3.12/site-packages/dingo_interfaces/msg/_joint_space_s.c
+[4.053s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/lib/python3.12/site-packages/dingo_interfaces/msg/_task_space.py
+[4.059s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/lib/python3.12/site-packages/dingo_interfaces/msg/_task_space_s.c
+[4.064s] -- Up-to-date symlink: /home/arc/dingo_ws/install/dingo_interfaces/lib/python3.12/site-packages/dingo_interfaces/dingo_interfaces_s__rosidl_typesupport_fastrtps_c.so
+[4.064s] -- Up-to-date symlink: /home/arc/dingo_ws/install/dingo_interfaces/lib/python3.12/site-packages/dingo_interfaces/dingo_interfaces_s__rosidl_typesupport_introspection_c.so
+[4.064s] -- Up-to-date symlink: /home/arc/dingo_ws/install/dingo_interfaces/lib/python3.12/site-packages/dingo_interfaces/dingo_interfaces_s__rosidl_typesupport_c.so
+[4.065s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/share/dingo_interfaces/rust/Cargo.toml
+[4.070s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/share/dingo_interfaces/rust/build.rs
+[4.076s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/share/dingo_interfaces/rust/src/lib.rs
+[4.081s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/share/dingo_interfaces/rust/src/msg.rs
+[4.087s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/share/dingo_interfaces/rust/src/msg/rmw.rs
+[4.092s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/share/dingo_interfaces/msg/Angle.idl
+[4.098s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/share/dingo_interfaces/msg/JointSpace.idl
+[4.103s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/share/dingo_interfaces/msg/TaskSpace.idl
+[4.109s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/share/dingo_interfaces/msg/ElectricalMeasurements.idl
+[4.115s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/share/dingo_interfaces/msg/Angle.msg
+[4.120s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/share/dingo_interfaces/msg/JointSpace.msg
+[4.126s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/share/dingo_interfaces/msg/TaskSpace.msg
+[4.132s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/share/dingo_interfaces/msg/ElectricalMeasurements.msg
+[4.138s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/share/ament_index/resource_index/package_run_dependencies/dingo_interfaces
+[4.144s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/share/ament_index/resource_index/parent_prefix_path/dingo_interfaces
+[4.149s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/share/dingo_interfaces/environment/ament_prefix_path.sh
+[4.155s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/share/dingo_interfaces/environment/ament_prefix_path.dsv
+[4.160s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/share/dingo_interfaces/environment/path.sh
+[4.166s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/share/dingo_interfaces/environment/path.dsv
+[4.172s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/share/dingo_interfaces/local_setup.bash
+[4.177s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/share/dingo_interfaces/local_setup.sh
+[4.183s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/share/dingo_interfaces/local_setup.zsh
+[4.189s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/share/dingo_interfaces/local_setup.dsv
+[4.195s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/share/dingo_interfaces/package.dsv
+[4.200s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/share/ament_index/resource_index/packages/dingo_interfaces
+[4.206s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/share/dingo_interfaces/cmake/rosidl_cmake-extras.cmake
+[4.212s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/share/dingo_interfaces/cmake/ament_cmake_export_dependencies-extras.cmake
+[4.218s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/share/dingo_interfaces/cmake/ament_cmake_export_include_directories-extras.cmake
+[4.223s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/share/dingo_interfaces/cmake/ament_cmake_export_libraries-extras.cmake
+[4.229s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/share/dingo_interfaces/cmake/ament_cmake_export_targets-extras.cmake
+[4.234s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/share/dingo_interfaces/cmake/rosidl_cmake_export_typesupport_targets-extras.cmake
+[4.240s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/share/dingo_interfaces/cmake/rosidl_cmake_export_typesupport_libraries-extras.cmake
+[4.245s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/share/dingo_interfaces/cmake/rosidl_cmake_aggregate_target-extras.cmake
+[4.251s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/share/dingo_interfaces/cmake/dingo_interfacesConfig.cmake
+[4.257s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/share/dingo_interfaces/cmake/dingo_interfacesConfig-version.cmake
+[4.263s] -- Symlinking: /home/arc/dingo_ws/install/dingo_interfaces/share/dingo_interfaces/package.xml
+[4.268s] -- Installing: /home/arc/dingo_ws/install/dingo_interfaces/lib/libdingo_interfaces__rosidl_generator_c.so
+[4.269s] -- Set non-toolchain portion of runtime path of "/home/arc/dingo_ws/install/dingo_interfaces/lib/libdingo_interfaces__rosidl_generator_c.so" to ""
+[4.269s] -- Installing: /home/arc/dingo_ws/install/dingo_interfaces/lib/libdingo_interfaces__rosidl_typesupport_fastrtps_c.so
+[4.269s] -- Set non-toolchain portion of runtime path of "/home/arc/dingo_ws/install/dingo_interfaces/lib/libdingo_interfaces__rosidl_typesupport_fastrtps_c.so" to ""
+[4.269s] -- Installing: /home/arc/dingo_ws/install/dingo_interfaces/lib/libdingo_interfaces__rosidl_typesupport_introspection_c.so
+[4.269s] -- Set non-toolchain portion of runtime path of "/home/arc/dingo_ws/install/dingo_interfaces/lib/libdingo_interfaces__rosidl_typesupport_introspection_c.so" to ""
+[4.269s] -- Installing: /home/arc/dingo_ws/install/dingo_interfaces/lib/libdingo_interfaces__rosidl_typesupport_c.so
+[4.269s] -- Set non-toolchain portion of runtime path of "/home/arc/dingo_ws/install/dingo_interfaces/lib/libdingo_interfaces__rosidl_typesupport_c.so" to ""
+[4.269s] -- Installing: /home/arc/dingo_ws/install/dingo_interfaces/lib/libdingo_interfaces__rosidl_typesupport_fastrtps_cpp.so
+[4.270s] -- Set non-toolchain portion of runtime path of "/home/arc/dingo_ws/install/dingo_interfaces/lib/libdingo_interfaces__rosidl_typesupport_fastrtps_cpp.so" to ""
+[4.270s] -- Installing: /home/arc/dingo_ws/install/dingo_interfaces/lib/libdingo_interfaces__rosidl_typesupport_introspection_cpp.so
+[4.270s] -- Set non-toolchain portion of runtime path of "/home/arc/dingo_ws/install/dingo_interfaces/lib/libdingo_interfaces__rosidl_typesupport_introspection_cpp.so" to ""
+[4.270s] -- Installing: /home/arc/dingo_ws/install/dingo_interfaces/lib/libdingo_interfaces__rosidl_typesupport_cpp.so
+[4.270s] -- Set non-toolchain portion of runtime path of "/home/arc/dingo_ws/install/dingo_interfaces/lib/libdingo_interfaces__rosidl_typesupport_cpp.so" to ""
+[4.294s] Listing '/home/arc/dingo_ws/install/dingo_interfaces/lib/python3.12/site-packages/dingo_interfaces'...
+[4.294s] Compiling '/home/arc/dingo_ws/install/dingo_interfaces/lib/python3.12/site-packages/dingo_interfaces/__init__.py'...
+[4.294s] Listing '/home/arc/dingo_ws/install/dingo_interfaces/lib/python3.12/site-packages/dingo_interfaces/msg'...
+[4.294s] Compiling '/home/arc/dingo_ws/install/dingo_interfaces/lib/python3.12/site-packages/dingo_interfaces/msg/__init__.py'...
+[4.294s] Compiling '/home/arc/dingo_ws/install/dingo_interfaces/lib/python3.12/site-packages/dingo_interfaces/msg/_angle.py'...
+[4.294s] Compiling '/home/arc/dingo_ws/install/dingo_interfaces/lib/python3.12/site-packages/dingo_interfaces/msg/_electrical_measurements.py'...
+[4.294s] Compiling '/home/arc/dingo_ws/install/dingo_interfaces/lib/python3.12/site-packages/dingo_interfaces/msg/_joint_space.py'...
+[4.294s] Compiling '/home/arc/dingo_ws/install/dingo_interfaces/lib/python3.12/site-packages/dingo_interfaces/msg/_task_space.py'...
+[4.297s] -- Installing: /home/arc/dingo_ws/install/dingo_interfaces/lib/libdingo_interfaces__rosidl_generator_py.so
+[4.298s] -- Set non-toolchain portion of runtime path of "/home/arc/dingo_ws/install/dingo_interfaces/lib/libdingo_interfaces__rosidl_generator_py.so" to ""
+[4.298s] -- Installing: /home/arc/dingo_ws/install/dingo_interfaces/share/dingo_interfaces/cmake/export_dingo_interfaces__rosidl_generator_cExport.cmake
+[4.298s] -- Installing: /home/arc/dingo_ws/install/dingo_interfaces/share/dingo_interfaces/cmake/export_dingo_interfaces__rosidl_generator_cExport-noconfig.cmake
+[4.298s] -- Installing: /home/arc/dingo_ws/install/dingo_interfaces/share/dingo_interfaces/cmake/export_dingo_interfaces__rosidl_typesupport_fastrtps_cExport.cmake
+[4.298s] -- Installing: /home/arc/dingo_ws/install/dingo_interfaces/share/dingo_interfaces/cmake/export_dingo_interfaces__rosidl_typesupport_fastrtps_cExport-noconfig.cmake
+[4.298s] -- Installing: /home/arc/dingo_ws/install/dingo_interfaces/share/dingo_interfaces/cmake/dingo_interfaces__rosidl_typesupport_introspection_cExport.cmake
+[4.298s] -- Installing: /home/arc/dingo_ws/install/dingo_interfaces/share/dingo_interfaces/cmake/dingo_interfaces__rosidl_typesupport_introspection_cExport-noconfig.cmake
+[4.298s] -- Installing: /home/arc/dingo_ws/install/dingo_interfaces/share/dingo_interfaces/cmake/dingo_interfaces__rosidl_typesupport_cExport.cmake
+[4.298s] -- Installing: /home/arc/dingo_ws/install/dingo_interfaces/share/dingo_interfaces/cmake/dingo_interfaces__rosidl_typesupport_cExport-noconfig.cmake
+[4.298s] -- Installing: /home/arc/dingo_ws/install/dingo_interfaces/share/dingo_interfaces/cmake/export_dingo_interfaces__rosidl_generator_cppExport.cmake
+[4.299s] -- Installing: /home/arc/dingo_ws/install/dingo_interfaces/share/dingo_interfaces/cmake/export_dingo_interfaces__rosidl_typesupport_fastrtps_cppExport.cmake
+[4.299s] -- Installing: /home/arc/dingo_ws/install/dingo_interfaces/share/dingo_interfaces/cmake/export_dingo_interfaces__rosidl_typesupport_fastrtps_cppExport-noconfig.cmake
+[4.299s] -- Installing: /home/arc/dingo_ws/install/dingo_interfaces/share/dingo_interfaces/cmake/dingo_interfaces__rosidl_typesupport_introspection_cppExport.cmake
+[4.299s] -- Installing: /home/arc/dingo_ws/install/dingo_interfaces/share/dingo_interfaces/cmake/dingo_interfaces__rosidl_typesupport_introspection_cppExport-noconfig.cmake
+[4.299s] -- Installing: /home/arc/dingo_ws/install/dingo_interfaces/share/dingo_interfaces/cmake/dingo_interfaces__rosidl_typesupport_cppExport.cmake
+[4.299s] -- Installing: /home/arc/dingo_ws/install/dingo_interfaces/share/dingo_interfaces/cmake/dingo_interfaces__rosidl_typesupport_cppExport-noconfig.cmake
+[4.299s] -- Installing: /home/arc/dingo_ws/install/dingo_interfaces/share/dingo_interfaces/cmake/export_dingo_interfaces__rosidl_generator_pyExport.cmake
+[4.299s] -- Installing: /home/arc/dingo_ws/install/dingo_interfaces/share/dingo_interfaces/cmake/export_dingo_interfaces__rosidl_generator_pyExport-noconfig.cmake
+[4.301s] Invoked command in '/home/arc/dingo_ws/build/dingo_interfaces' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/arc/dingo_ws/build/dingo_interfaces

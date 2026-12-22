@@ -1,0 +1,103 @@
+[0.006s] Invoking command in '/home/arc/dingo_ws/build/dingo_description': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/arc/dingo_ws/install/dingo:/home/arc/dingo_ws/install/dingo_input_interfacing:/home/arc/dingo_ws/install/dingo_control:/home/arc/dingo_ws/install/dingo_utilities:/home/arc/dingo_ws/install/dingo_servo_interfacing:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake /home/arc/dingo_ws/src/dingo_description -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/home/arc/dingo_ws/install/dingo_description
+[0.041s] -- The C compiler identification is GNU 13.3.0
+[0.074s] -- The CXX compiler identification is GNU 13.3.0
+[0.085s] -- Detecting C compiler ABI info
+[0.141s] -- Detecting C compiler ABI info - done
+[0.146s] -- Check for working C compiler: /usr/bin/cc - skipped
+[0.146s] -- Detecting C compile features
+[0.147s] -- Detecting C compile features - done
+[0.153s] -- Detecting CXX compiler ABI info
+[0.215s] -- Detecting CXX compiler ABI info - done
+[0.220s] -- Check for working CXX compiler: /usr/bin/c++ - skipped
+[0.220s] -- Detecting CXX compile features
+[0.221s] -- Detecting CXX compile features - done
+[0.225s] -- Found ament_cmake: 2.5.7 (/opt/ros/jazzy/share/ament_cmake/cmake)
+[0.326s] -- Found Python3: /usr/bin/python3 (found version "3.12.3") found components: Interpreter 
+[0.370s] -- Override CMake install command with custom implementation using symlinks instead of copying resources
+[0.463s] -- Configuring done (0.4s)
+[0.464s] -- Generating done (0.0s)
+[0.465s] -- Build files have been written to: /home/arc/dingo_ws/build/dingo_description
+[0.469s] Invoked command in '/home/arc/dingo_ws/build/dingo_description' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/arc/dingo_ws/install/dingo:/home/arc/dingo_ws/install/dingo_input_interfacing:/home/arc/dingo_ws/install/dingo_control:/home/arc/dingo_ws/install/dingo_utilities:/home/arc/dingo_ws/install/dingo_servo_interfacing:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake /home/arc/dingo_ws/src/dingo_description -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/home/arc/dingo_ws/install/dingo_description
+[0.470s] Invoking command in '/home/arc/dingo_ws/build/dingo_description': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/arc/dingo_ws/install/dingo:/home/arc/dingo_ws/install/dingo_input_interfacing:/home/arc/dingo_ws/install/dingo_control:/home/arc/dingo_ws/install/dingo_utilities:/home/arc/dingo_ws/install/dingo_servo_interfacing:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/arc/dingo_ws/build/dingo_description -- -j24 -l24
+[0.495s] Invoked command in '/home/arc/dingo_ws/build/dingo_description' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/arc/dingo_ws/install/dingo:/home/arc/dingo_ws/install/dingo_input_interfacing:/home/arc/dingo_ws/install/dingo_control:/home/arc/dingo_ws/install/dingo_utilities:/home/arc/dingo_ws/install/dingo_servo_interfacing:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/arc/dingo_ws/build/dingo_description -- -j24 -l24
+[0.502s] Invoking command in '/home/arc/dingo_ws/build/dingo_description': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/arc/dingo_ws/install/dingo:/home/arc/dingo_ws/install/dingo_input_interfacing:/home/arc/dingo_ws/install/dingo_control:/home/arc/dingo_ws/install/dingo_utilities:/home/arc/dingo_ws/install/dingo_servo_interfacing:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/arc/dingo_ws/build/dingo_description
+[0.509s] -- Install configuration: ""
+[0.509s] -- Execute custom install script
+[0.509s] -- Symlinking: /home/arc/dingo_ws/install/dingo_description/share/dingo_description/config/joint_names_dingo_description.yaml
+[0.513s] -- Symlinking: /home/arc/dingo_ws/install/dingo_description/share/dingo_description/launch/dingo_rviz.launch
+[0.520s] -- Symlinking: /home/arc/dingo_ws/install/dingo_description/share/dingo_description/launch/dingo_rviz.rviz
+[0.526s] -- Symlinking: /home/arc/dingo_ws/install/dingo_description/share/dingo_description/launch/dingo_state_publisher.launch
+[0.532s] -- Symlinking: /home/arc/dingo_ws/install/dingo_description/share/dingo_description/meshes/FL1_obj.mtl
+[0.537s] -- Symlinking: /home/arc/dingo_ws/install/dingo_description/share/dingo_description/meshes/FL1_obj.obj
+[0.543s] -- Symlinking: /home/arc/dingo_ws/install/dingo_description/share/dingo_description/meshes/FL_link1.STL
+[0.549s] -- Symlinking: /home/arc/dingo_ws/install/dingo_description/share/dingo_description/meshes/FL_link1.dae
+[0.554s] -- Symlinking: /home/arc/dingo_ws/install/dingo_description/share/dingo_description/meshes/FL_link2.STL
+[0.560s] -- Symlinking: /home/arc/dingo_ws/install/dingo_description/share/dingo_description/meshes/FL_link3.STL
+[0.565s] -- Symlinking: /home/arc/dingo_ws/install/dingo_description/share/dingo_description/meshes/FL_link4.STL
+[0.571s] -- Symlinking: /home/arc/dingo_ws/install/dingo_description/share/dingo_description/meshes/FR1_obj.mtl
+[0.576s] -- Symlinking: /home/arc/dingo_ws/install/dingo_description/share/dingo_description/meshes/FR1_obj.obj
+[0.582s] -- Symlinking: /home/arc/dingo_ws/install/dingo_description/share/dingo_description/meshes/FR_link1.STL
+[0.588s] -- Symlinking: /home/arc/dingo_ws/install/dingo_description/share/dingo_description/meshes/FR_link1.dae
+[0.593s] -- Symlinking: /home/arc/dingo_ws/install/dingo_description/share/dingo_description/meshes/FR_link2.STL
+[0.599s] -- Symlinking: /home/arc/dingo_ws/install/dingo_description/share/dingo_description/meshes/FR_link3.STL
+[0.604s] -- Symlinking: /home/arc/dingo_ws/install/dingo_description/share/dingo_description/meshes/FR_link4.STL
+[0.610s] -- Symlinking: /home/arc/dingo_ws/install/dingo_description/share/dingo_description/meshes/L2_obj.mtl
+[0.615s] -- Symlinking: /home/arc/dingo_ws/install/dingo_description/share/dingo_description/meshes/L2_obj.obj
+[0.621s] -- Symlinking: /home/arc/dingo_ws/install/dingo_description/share/dingo_description/meshes/L3_obj.mtl
+[0.626s] -- Symlinking: /home/arc/dingo_ws/install/dingo_description/share/dingo_description/meshes/L3_obj.obj
+[0.632s] -- Symlinking: /home/arc/dingo_ws/install/dingo_description/share/dingo_description/meshes/L_link1_collision.STL
+[0.638s] -- Symlinking: /home/arc/dingo_ws/install/dingo_description/share/dingo_description/meshes/L_link2.dae
+[0.643s] -- Symlinking: /home/arc/dingo_ws/install/dingo_description/share/dingo_description/meshes/L_link2_collision.STL
+[0.649s] -- Symlinking: /home/arc/dingo_ws/install/dingo_description/share/dingo_description/meshes/L_link3.dae
+[0.655s] -- Symlinking: /home/arc/dingo_ws/install/dingo_description/share/dingo_description/meshes/L_link3_collision.STL
+[0.661s] -- Symlinking: /home/arc/dingo_ws/install/dingo_description/share/dingo_description/meshes/R2_obj.mtl
+[0.666s] -- Symlinking: /home/arc/dingo_ws/install/dingo_description/share/dingo_description/meshes/R2_obj.obj
+[0.672s] -- Symlinking: /home/arc/dingo_ws/install/dingo_description/share/dingo_description/meshes/R3_obj.mtl
+[0.678s] -- Symlinking: /home/arc/dingo_ws/install/dingo_description/share/dingo_description/meshes/R3_obj.obj
+[0.684s] -- Symlinking: /home/arc/dingo_ws/install/dingo_description/share/dingo_description/meshes/RL1_obj.mtl
+[0.690s] -- Symlinking: /home/arc/dingo_ws/install/dingo_description/share/dingo_description/meshes/RL1_obj.obj
+[0.695s] -- Symlinking: /home/arc/dingo_ws/install/dingo_description/share/dingo_description/meshes/RL_link1.STL
+[0.701s] -- Symlinking: /home/arc/dingo_ws/install/dingo_description/share/dingo_description/meshes/RL_link1.dae
+[0.706s] -- Symlinking: /home/arc/dingo_ws/install/dingo_description/share/dingo_description/meshes/RL_link2.STL
+[0.712s] -- Symlinking: /home/arc/dingo_ws/install/dingo_description/share/dingo_description/meshes/RL_link3.STL
+[0.717s] -- Symlinking: /home/arc/dingo_ws/install/dingo_description/share/dingo_description/meshes/RL_link4.STL
+[0.723s] -- Symlinking: /home/arc/dingo_ws/install/dingo_description/share/dingo_description/meshes/RR1_obj.mtl
+[0.728s] -- Symlinking: /home/arc/dingo_ws/install/dingo_description/share/dingo_description/meshes/RR1_obj.obj
+[0.734s] -- Symlinking: /home/arc/dingo_ws/install/dingo_description/share/dingo_description/meshes/RR_link1.STL
+[0.739s] -- Symlinking: /home/arc/dingo_ws/install/dingo_description/share/dingo_description/meshes/RR_link1.dae
+[0.745s] -- Symlinking: /home/arc/dingo_ws/install/dingo_description/share/dingo_description/meshes/RR_link2.STL
+[0.751s] -- Symlinking: /home/arc/dingo_ws/install/dingo_description/share/dingo_description/meshes/RR_link3.STL
+[0.757s] -- Symlinking: /home/arc/dingo_ws/install/dingo_description/share/dingo_description/meshes/RR_link4.STL
+[0.763s] -- Symlinking: /home/arc/dingo_ws/install/dingo_description/share/dingo_description/meshes/R_link1_collision.STL
+[0.768s] -- Symlinking: /home/arc/dingo_ws/install/dingo_description/share/dingo_description/meshes/R_link2.dae
+[0.774s] -- Symlinking: /home/arc/dingo_ws/install/dingo_description/share/dingo_description/meshes/R_link2_collision.STL
+[0.780s] -- Symlinking: /home/arc/dingo_ws/install/dingo_description/share/dingo_description/meshes/R_link3.dae
+[0.786s] -- Symlinking: /home/arc/dingo_ws/install/dingo_description/share/dingo_description/meshes/R_link3_collision.STL
+[0.791s] -- Symlinking: /home/arc/dingo_ws/install/dingo_description/share/dingo_description/meshes/base_collision.STL
+[0.797s] -- Symlinking: /home/arc/dingo_ws/install/dingo_description/share/dingo_description/meshes/base_link.STL
+[0.803s] -- Symlinking: /home/arc/dingo_ws/install/dingo_description/share/dingo_description/meshes/base_link.dae
+[0.809s] -- Symlinking: /home/arc/dingo_ws/install/dingo_description/share/dingo_description/meshes/body_obj.mtl
+[0.814s] -- Symlinking: /home/arc/dingo_ws/install/dingo_description/share/dingo_description/meshes/body_obj.obj
+[0.821s] -- Symlinking: /home/arc/dingo_ws/install/dingo_description/share/dingo_description/meshes/link4.dae
+[0.826s] -- Symlinking: /home/arc/dingo_ws/install/dingo_description/share/dingo_description/meshes/link4_collision.STL
+[0.832s] -- Symlinking: /home/arc/dingo_ws/install/dingo_description/share/dingo_description/meshes/main.py
+[0.838s] -- Symlinking: /home/arc/dingo_ws/install/dingo_description/share/dingo_description/meshes/thread.jpg
+[0.843s] -- Symlinking: /home/arc/dingo_ws/install/dingo_description/share/dingo_description/urdf/dingo copy.urdf
+[0.849s] -- Symlinking: /home/arc/dingo_ws/install/dingo_description/share/dingo_description/urdf/dingo.urdf
+[0.854s] -- Symlinking: /home/arc/dingo_ws/install/dingo_description/share/dingo_description/urdf/dingo_description.csv
+[0.860s] -- Symlinking: /home/arc/dingo_ws/install/dingo_description/share/ament_index/resource_index/package_run_dependencies/dingo_description
+[0.866s] -- Symlinking: /home/arc/dingo_ws/install/dingo_description/share/ament_index/resource_index/parent_prefix_path/dingo_description
+[0.872s] -- Symlinking: /home/arc/dingo_ws/install/dingo_description/share/dingo_description/environment/ament_prefix_path.sh
+[0.878s] -- Symlinking: /home/arc/dingo_ws/install/dingo_description/share/dingo_description/environment/ament_prefix_path.dsv
+[0.883s] -- Symlinking: /home/arc/dingo_ws/install/dingo_description/share/dingo_description/environment/path.sh
+[0.889s] -- Symlinking: /home/arc/dingo_ws/install/dingo_description/share/dingo_description/environment/path.dsv
+[0.895s] -- Symlinking: /home/arc/dingo_ws/install/dingo_description/share/dingo_description/local_setup.bash
+[0.901s] -- Symlinking: /home/arc/dingo_ws/install/dingo_description/share/dingo_description/local_setup.sh
+[0.906s] -- Symlinking: /home/arc/dingo_ws/install/dingo_description/share/dingo_description/local_setup.zsh
+[0.912s] -- Symlinking: /home/arc/dingo_ws/install/dingo_description/share/dingo_description/local_setup.dsv
+[0.918s] -- Symlinking: /home/arc/dingo_ws/install/dingo_description/share/dingo_description/package.dsv
+[0.924s] -- Symlinking: /home/arc/dingo_ws/install/dingo_description/share/ament_index/resource_index/packages/dingo_description
+[0.930s] -- Symlinking: /home/arc/dingo_ws/install/dingo_description/share/dingo_description/cmake/dingo_descriptionConfig.cmake
+[0.935s] -- Symlinking: /home/arc/dingo_ws/install/dingo_description/share/dingo_description/cmake/dingo_descriptionConfig-version.cmake
+[0.941s] -- Symlinking: /home/arc/dingo_ws/install/dingo_description/share/dingo_description/package.xml
+[0.949s] Invoked command in '/home/arc/dingo_ws/build/dingo_description' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/arc/dingo_ws/install/dingo:/home/arc/dingo_ws/install/dingo_input_interfacing:/home/arc/dingo_ws/install/dingo_control:/home/arc/dingo_ws/install/dingo_utilities:/home/arc/dingo_ws/install/dingo_servo_interfacing:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/arc/dingo_ws/build/dingo_description

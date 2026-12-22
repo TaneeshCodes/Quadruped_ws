@@ -1,0 +1,16 @@
+[0.862s] Invoking command in '/home/arc/dingo_ws/build/dingo_servo_interfacing': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/arc/dingo_ws/build/dingo_servo_interfacing/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/arc/dingo_ws/install/dingo_servo_interfacing/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/arc/dingo_ws/build/dingo_servo_interfacing/build --no-deps
+[1.017s] running develop
+[1.117s] running egg_info
+[1.117s] creating src/dingo_servo_interfacing.egg-info
+[1.126s] writing src/dingo_servo_interfacing.egg-info/PKG-INFO
+[1.126s] writing dependency_links to src/dingo_servo_interfacing.egg-info/dependency_links.txt
+[1.126s] writing requirements to src/dingo_servo_interfacing.egg-info/requires.txt
+[1.126s] writing top-level names to src/dingo_servo_interfacing.egg-info/top_level.txt
+[1.126s] writing manifest file 'src/dingo_servo_interfacing.egg-info/SOURCES.txt'
+[1.145s] reading manifest file 'src/dingo_servo_interfacing.egg-info/SOURCES.txt'
+[1.145s] writing manifest file 'src/dingo_servo_interfacing.egg-info/SOURCES.txt'
+[1.155s] running build_ext
+[1.155s] Creating /home/arc/dingo_ws/install/dingo_servo_interfacing/lib/python3.12/site-packages/dingo-servo-interfacing.egg-link (link to src)
+[1.155s] 
+[1.155s] Installed /home/arc/dingo_ws/build/dingo_servo_interfacing/src
+[1.186s] Invoked command in '/home/arc/dingo_ws/build/dingo_servo_interfacing' returned '0': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/arc/dingo_ws/build/dingo_servo_interfacing/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/arc/dingo_ws/install/dingo_servo_interfacing/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/arc/dingo_ws/build/dingo_servo_interfacing/build --no-deps

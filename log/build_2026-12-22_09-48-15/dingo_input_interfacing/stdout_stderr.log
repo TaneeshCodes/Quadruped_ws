@@ -1,0 +1,20 @@
+running develop
+running egg_info
+creating src/dingo_input_interfacing.egg-info
+writing src/dingo_input_interfacing.egg-info/PKG-INFO
+writing dependency_links to src/dingo_input_interfacing.egg-info/dependency_links.txt
+writing requirements to src/dingo_input_interfacing.egg-info/requires.txt
+writing top-level names to src/dingo_input_interfacing.egg-info/top_level.txt
+writing manifest file 'src/dingo_input_interfacing.egg-info/SOURCES.txt'
+reading manifest file 'src/dingo_input_interfacing.egg-info/SOURCES.txt'
+writing manifest file 'src/dingo_input_interfacing.egg-info/SOURCES.txt'
+running build_ext
+Creating /home/arc/dingo_ws/install/dingo_input_interfacing/lib/python3.12/site-packages/dingo-input-interfacing.egg-link (link to src)
+
+Installed /home/arc/dingo_ws/build/dingo_input_interfacing/src
+running symlink_data
+creating /home/arc/dingo_ws/install/dingo_input_interfacing/share/ament_index
+creating /home/arc/dingo_ws/install/dingo_input_interfacing/share/ament_index/resource_index
+creating /home/arc/dingo_ws/install/dingo_input_interfacing/share/ament_index/resource_index/packages
+symbolically linking /home/arc/dingo_ws/build/dingo_input_interfacing/resource/dingo_input_interfacing -> /home/arc/dingo_ws/install/dingo_input_interfacing/share/ament_index/resource_index/packages
+symbolically linking /home/arc/dingo_ws/build/dingo_input_interfacing/package.xml -> /home/arc/dingo_ws/install/dingo_input_interfacing/share/dingo_input_interfacing

@@ -1,0 +1,6 @@
+Metadata-Version: 2.1
+Name: dingo-input-interfacing
+Version: 0.0.1
+Summary: Joystick input interface for the Dingo quadruped robot
+Maintainer: Dingo ROS2 Migration
+License: TODO

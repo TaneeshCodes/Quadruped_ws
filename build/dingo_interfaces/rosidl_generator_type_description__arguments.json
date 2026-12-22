@@ -1,0 +1,15 @@
+{
+  "package_name": "dingo_interfaces",
+  "output_dir": "/home/arc/dingo_ws/build/dingo_interfaces/rosidl_generator_type_description/dingo_interfaces",
+  "idl_tuples": [
+    "/home/arc/dingo_ws/build/dingo_interfaces/rosidl_adapter/dingo_interfaces:msg/Angle.idl",
+    "/home/arc/dingo_ws/build/dingo_interfaces/rosidl_adapter/dingo_interfaces:msg/JointSpace.idl",
+    "/home/arc/dingo_ws/build/dingo_interfaces/rosidl_adapter/dingo_interfaces:msg/TaskSpace.idl",
+    "/home/arc/dingo_ws/build/dingo_interfaces/rosidl_adapter/dingo_interfaces:msg/ElectricalMeasurements.idl"
+  ],
+  "include_paths": [
+    "std_msgs:/opt/ros/jazzy/share/std_msgs",
+    "builtin_interfaces:/opt/ros/jazzy/share/builtin_interfaces",
+    "geometry_msgs:/opt/ros/jazzy/share/geometry_msgs"
+  ]
+}

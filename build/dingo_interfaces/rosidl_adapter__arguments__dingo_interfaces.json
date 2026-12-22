@@ -1,0 +1,9 @@
+{
+  "package_name": "dingo_interfaces",
+  "non_idl_tuples": [
+    "/home/arc/dingo_ws/src/dingo_interfaces:msg/Angle.msg",
+    "/home/arc/dingo_ws/src/dingo_interfaces:msg/JointSpace.msg",
+    "/home/arc/dingo_ws/src/dingo_interfaces:msg/TaskSpace.msg",
+    "/home/arc/dingo_ws/src/dingo_interfaces:msg/ElectricalMeasurements.msg"
+  ]
+}
