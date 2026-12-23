@@ -1,70 +1,30 @@
-dingo_controller:
-  
-  joint_states_controller:
-      type: joint_state_controller/JointStateController
-      publish_rate: 25
+gz_ros_control:
+  ros__parameters:
+    position_proportional_gain: 2.0
 
-  # FL Controllers ------------------------------------------------------------ 
-  FL_theta1:
-      type: effort_controllers/JointPositionController
-      joint: FL_theta1
-      pid: {p: 9, i: 0.03, d: 0.3055, i_clamp_min:  -1000, i_clamp_max: 1000}
-        
-  FL_theta2:
-      type: effort_controllers/JointPositionController
-      joint: FL_theta2
-      pid: {p: 9, i: 0.03, d: 0.3055, i_clamp_min:  -1000, i_clamp_max: 1000}
-        
-  FL_theta3:
-      type: effort_controllers/JointPositionController
-      joint: FL_theta3
-      pid: {p: 9, i: 0.03, d: 0.3055, i_clamp_min:  -1000, i_clamp_max: 1000}
+controller_manager:
+  ros__parameters:
+    update_rate: 1000
+    use_sim_time: true
 
-  # FR Controllers ------------------------------------------------------------ 
-  FR_theta1:
-      type: effort_controllers/JointPositionController
-      joint: FR_theta1
-      pid: {p: 9, i: 0.03, d: 0.3055, i_clamp_min:  -1000, i_clamp_max: 1000}
-        
-  FR_theta2:
-      type: effort_controllers/JointPositionController
-      joint: FR_theta2
-      pid: {p: 9, i: 0.03, d: 0.3055, i_clamp_min:  -1000, i_clamp_max: 1000}
-        
-  FR_theta3:
-      type: effort_controllers/JointPositionController
-      joint: FR_theta3
-      pid: {p: 9, i: 0.03, d: 0.3055, i_clamp_min:  -1000, i_clamp_max: 1000}
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
 
-  # RR Controllers ------------------------------------------------------------ 
-  RR_theta1:
-      type: effort_controllers/JointPositionController
-      joint: RR_theta1
-      pid: {p: 9, i: 0.03, d: 0.3055, i_clamp_min:  -1000, i_clamp_max: 1000}
-        
-  RR_theta2:
-      type: effort_controllers/JointPositionController
-      joint: RR_theta2
-      pid: {p: 9, i: 0.03, d: 0.3055, i_clamp_min:  -1000, i_clamp_max: 1000}
-        
-  RR_theta3:
-      type: effort_controllers/JointPositionController
-      joint: RR_theta3
-      pid: {p: 9, i: 0, d: 0.3055, i_clamp_min:  -1000, i_clamp_max: 1000}
+    dingo_position_controller:
+      type: position_controllers/JointGroupPositionController
 
-  # RL Controllers ------------------------------------------------------------     
-  RL_theta1:
-      type: effort_controllers/JointPositionController
-      joint: RL_theta1
-      pid: {p: 9, i: 0.03, d: 0.3055, i_clamp_min:  -1000, i_clamp_max: 1000}
-        
-  RL_theta2:
-      type: effort_controllers/JointPositionController
-      joint: RL_theta2
-      pid: {p: 9, i: 0.03, d: 0.3055, i_clamp_min:  -1000, i_clamp_max: 1000}
-        
-  RL_theta3:
-      type: effort_controllers/JointPositionController
-      joint: RL_theta3
-      pid: {p: 9, i: 0.03, d: 0.3055, i_clamp_min:  -1000, i_clamp_max: 1000}
-        
+dingo_position_controller:
+  ros__parameters:
+    joints:
+      - FR_theta1
+      - FR_theta2
+      - FR_theta3
+      - FL_theta1
+      - FL_theta2
+      - FL_theta3
+      - RR_theta1
+      - RR_theta2
+      - RR_theta3
+      - RL_theta1
+      - RL_theta2
+      - RL_theta3

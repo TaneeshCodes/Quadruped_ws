@@ -168,6 +168,20 @@ class Controller:
             state.behavior_state = self.hop_transition_mapping[
                 state.behavior_state
             ]
+        elif (
+            state.behavior_state == BehaviorState.REST
+            and (
+                np.linalg.norm(command.horizontal_velocity) > 0.05
+                or abs(command.yaw_rate) > 0.05
+            )
+        ):
+            state.behavior_state = BehaviorState.TROT
+        elif (
+            state.behavior_state == BehaviorState.TROT
+            and np.linalg.norm(command.horizontal_velocity) <= 0.05
+            and abs(command.yaw_rate) <= 0.05
+        ):
+            state.behavior_state = BehaviorState.REST
 
         if previous_state != state.behavior_state:
             self.node.get_logger().info(

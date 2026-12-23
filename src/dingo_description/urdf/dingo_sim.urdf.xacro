@@ -201,8 +201,7 @@
         xyz="0 0 0"
         rpy="0 0 0" />
       <geometry>
-        <mesh
-          filename="package://dingo_description/meshes/link4_collision.STL" />
+        <sphere radius="0.015" />
       </geometry>
     </collision>
   </link>
@@ -337,8 +336,7 @@
         xyz="0 0 0"
         rpy="0 0 0" />
       <geometry>
-        <mesh
-          filename="package://dingo_description/meshes/link4_collision.STL" />
+        <sphere radius="0.015" />
       </geometry>
     </collision>
   </link>
@@ -473,8 +471,7 @@
         xyz="0 0 0"
         rpy="0 0 0" />
       <geometry>
-        <mesh
-          filename="package://dingo_description/meshes/link4_collision.STL" />
+        <sphere radius="0.015" />
       </geometry>
     </collision>
   </link>
@@ -609,8 +606,7 @@
         xyz="0 0 0"
         rpy="0 0 0" />
       <geometry>
-        <mesh
-          filename="package://dingo_description/meshes/link4_collision.STL" />
+        <sphere radius="0.015" />
       </geometry>
     </collision>
   </link>
@@ -637,6 +633,7 @@
       effort="${effort_limit}"
       velocity="3" />
     <joint_properties damping="1000.0" friction="1000.0"/>
+    <dynamics damping="0.1" friction="0.05"/>
   </joint>
   <joint
     name="FL_theta2"
@@ -656,6 +653,7 @@
       effort="${effort_limit}"
       velocity="3" />
     <joint_properties damping="1000.0" friction="1000.0"/>
+    <dynamics damping="0.1" friction="0.05"/>
   </joint>
   <joint
     name="FL_theta3"
@@ -675,6 +673,7 @@
       effort="${effort_limit}"
       velocity="3" />
     <joint_properties damping="1000.0" friction="1000.0"/>
+    <dynamics damping="0.1" friction="0.05"/>
   </joint>
   <joint
     name="FL_foot"
@@ -710,6 +709,7 @@
       effort="${effort_limit}"
       velocity="3" />
     <joint_properties damping="1000.0" friction="1000.0"/>
+    <dynamics damping="0.1" friction="0.05"/>
   </joint>
   <joint
     name="FR_theta2"
@@ -729,6 +729,7 @@
       effort="${effort_limit}"
       velocity="3" />
     <joint_properties damping="1000.0" friction="1000.0"/>
+    <dynamics damping="0.1" friction="0.05"/>
   </joint>
   <joint
     name="FR_theta3"
@@ -748,6 +749,7 @@
       effort="${effort_limit}"
       velocity="3" />
     <joint_properties damping="1000.0" friction="1000.0"/>
+    <dynamics damping="0.1" friction="0.05"/>
   </joint>
   <joint
     name="FR_foot"
@@ -784,6 +786,7 @@
       effort="${effort_limit}"
       velocity="3" />
     <joint_properties damping="1000.0" friction="1000.0"/>
+    <dynamics damping="0.1" friction="0.05"/>
   </joint>
   <joint
     name="RL_theta2"
@@ -803,6 +806,7 @@
       effort="${effort_limit}"
       velocity="3" />
     <joint_properties damping="1000.0" friction="1000.0"/>
+    <dynamics damping="0.1" friction="0.05"/>
   </joint>
   <joint
     name="RL_theta3"
@@ -822,6 +826,7 @@
       effort="${effort_limit}"
       velocity="3" />
     <joint_properties damping="1000.0" friction="1000.0"/>
+    <dynamics damping="0.1" friction="0.05"/>
   </joint>
   <joint
     name="RL_foot"
@@ -857,6 +862,7 @@
       effort="${effort_limit}"
       velocity="3" />
     <joint_properties damping="1000.0" friction="1000.0"/>
+    <dynamics damping="0.1" friction="0.05"/>
   </joint>
   <joint
     name="RR_theta2"
@@ -876,6 +882,7 @@
       effort="${effort_limit}"
       velocity="3" />
     <joint_properties damping="1000.0" friction="1000.0"/>
+    <dynamics damping="0.1" friction="0.05"/>
   </joint>
   <joint
     name="RR_theta3"
@@ -895,6 +902,7 @@
       effort="${effort_limit}"
       velocity="3" />
     <joint_properties damping="1000.0" friction="1000.0"/>
+    <dynamics damping="0.1" friction="0.05"/>
   </joint>
   <joint
     name="RR_foot"
@@ -914,215 +922,109 @@
 
 
 
-  <!-- ROS control plugin -->
+  <!-- ROS 2 Control for Gazebo Sim -->
+  <ros2_control name="GazeboSimSystem" type="system">
+    <hardware>
+      <plugin>gz_ros2_control/GazeboSimSystem</plugin>
+    </hardware>
+    <joint name="FR_theta1">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="FR_theta2">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="FR_theta3">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="FL_theta1">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="FL_theta2">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="FL_theta3">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="RR_theta1">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="RR_theta2">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="RR_theta3">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="RL_theta1">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="RL_theta2">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="RL_theta3">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+  </ros2_control>
+
   <gazebo>
-    <plugin name="gazebo_ros_control" filename="libgazebo_ros_control.so">
-      <robotNamespace>dingo_controller</robotNamespace>
+    <plugin filename="libgz_ros2_control-system.so" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+      <parameters>$(find dingo_gazebo)/config/controllers.yaml</parameters>
     </plugin>
   </gazebo>
 
-
   <!-- IMU sensor -->
   <gazebo reference="base_link">
-    <gravity>true</gravity>
     <sensor name="imu_sensor" type="imu">
       <always_on>true</always_on>
       <update_rate>100</update_rate>
       <visualize>true</visualize>
-      <topic>__default_topic__</topic>
-      <plugin filename="libgazebo_ros_imu_sensor.so" name="imu_plugin">
-        <topicName>notspot_imu/base_link_orientation</topicName>
-        <bodyName>imu_link</bodyName>
-        <updateRateHZ>15.0</updateRateHZ>
-        <gaussianNoise>0.0</gaussianNoise>
-        <xyzOffset>0 0 0</xyzOffset>
-        <rpyOffset>0 0 0</rpyOffset>
-        <frameName>base_link</frameName>
-        <initialOrientationAsReference>false</initialOrientationAsReference>
-      </plugin>
-      <pose>0 0 0 0 0 0</pose>
+      <topic>imu</topic>
+      <gz_frame_id>base_link</gz_frame_id>
     </sensor>
   </gazebo>
 
-  <!-- Joint state publisher plugin -->
-  <gazebo>
-    <plugin name="joint_state_publisher" filename="libgazebo_ros_joint_state_publisher.so">
-        <robotNamespace>dingo_gazebo</robotNamespace>
-        <jointName>FR_theta1, FR_theta2, FR_theta3, FL_theta1, FL_theta2,
-                   FL_theta3, RR_theta1, RR_theta2, RR_theta3, RL_theta1,
-                   RL_theta2, RL_theta3</jointName>
-        <updateRate>100</updateRate>
-    </plugin>
+  <!-- Foot friction -->
+  <gazebo reference="FR_link3">
+    <mu1>1.5</mu1>
+    <mu2>1.5</mu2>
   </gazebo>
 
-  <!-- Transmission -->
-  <transmission name="tran1">
-    <type>transmission_interface/SimpleTransmission</type>
-    <joint name="FR_theta1">
-      <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
-    </joint>
-    <actuator name="motor1">
-    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
-    <mechanicalReduction>5</mechanicalReduction>
-    </actuator>
-  </transmission>
-
-  <transmission name="tran2">
-    <type>transmission_interface/SimpleTransmission</type>
-    <joint name="FR_theta2">
-      <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
-    </joint>
-    <actuator name="motor2">
-    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
-    <mechanicalReduction>5</mechanicalReduction>
-    </actuator>
-  </transmission>
-
-  <transmission name="tran3">
-    <type>transmission_interface/SimpleTransmission</type>
-    <joint name="FR_theta3">
-      <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
-    </joint>
-    <actuator name="motor3">
-    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
-    <mechanicalReduction>5</mechanicalReduction>
-    </actuator>
-  </transmission>
-
-  <transmission name="tran4">
-    <type>transmission_interface/SimpleTransmission</type>
-    <joint name="FL_theta1">
-      <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
-    </joint>
-    <actuator name="motor4">
-    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
-    <mechanicalReduction>5</mechanicalReduction>
-    </actuator>
-  </transmission>
-
-  <transmission name="tran5">
-    <type>transmission_interface/SimpleTransmission</type>
-    <joint name="FL_theta2">
-      <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
-    </joint>
-    <actuator name="motor5">
-    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
-    <mechanicalReduction>5</mechanicalReduction>
-    </actuator>
-  </transmission>
-
-  <transmission name="tran6">
-    <type>transmission_interface/SimpleTransmission</type>
-    <joint name="FL_theta3">
-      <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
-    </joint>
-    <actuator name="motor6">
-    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
-    <mechanicalReduction>5</mechanicalReduction>
-    </actuator>
-  </transmission>
-
-  <transmission name="tran7">
-    <type>transmission_interface/SimpleTransmission</type>
-    <joint name="RR_theta1">
-      <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
-    </joint>
-    <actuator name="motor7">
-    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
-    <mechanicalReduction>5</mechanicalReduction>
-    </actuator>
-  </transmission>
-
-  <transmission name="tran8">
-    <type>transmission_interface/SimpleTransmission</type>
-    <joint name="RR_theta2">
-      <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
-    </joint>
-    <actuator name="motor8">
-    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
-    <mechanicalReduction>5</mechanicalReduction>
-    </actuator>
-  </transmission>
-
-  <transmission name="tran9">
-    <type>transmission_interface/SimpleTransmission</type>
-    <joint name="RR_theta3">
-      <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
-    </joint>
-    <actuator name="motor9">
-    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
-    <mechanicalReduction>5</mechanicalReduction>
-    </actuator>
-  </transmission>
-
-  <transmission name="tran10">
-    <type>transmission_interface/SimpleTransmission</type>
-    <joint name="RL_theta1">
-      <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
-    </joint>
-    <actuator name="motor10">
-    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
-    <mechanicalReduction>5</mechanicalReduction>
-    </actuator>
-  </transmission>
-
-  <transmission name="tran11">
-    <type>transmission_interface/SimpleTransmission</type>
-    <joint name="RL_theta2">
-      <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
-    </joint>
-    <actuator name="motor11">
-    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
-    <mechanicalReduction>5</mechanicalReduction>
-    </actuator>
-  </transmission>
-
-  <transmission name="tran12">
-    <type>transmission_interface/SimpleTransmission</type>
-    <joint name="RL_theta3">
-      <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
-    </joint>
-    <actuator name="motor12">
-    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
-    <mechanicalReduction>5</mechanicalReduction>
-    </actuator>
-  </transmission>
-
-  <!-- FR4 friction -->
-  <gazebo reference="FR_link4">
-    <mu1>1.0</mu1>
-    <mu2>1.0</mu2>
-    <minDepth>0.0002</minDepth>
-    <kp  value="1000000.0"/>
-    <kd  value="100.0"/>
+  <gazebo reference="FL_link3">
+    <mu1>1.5</mu1>
+    <mu2>1.5</mu2>
   </gazebo>
 
-  <!-- FL4 friction -->
-  <gazebo reference="FL_link4">
-    <mu1>1.0</mu1>
-    <mu2>1.0</mu2>
-    <minDepth>0.0002</minDepth>
-    <kp  value="1000000.0"/>
-    <kd  value="100.0"/>
+  <gazebo reference="RR_link3">
+    <mu1>1.5</mu1>
+    <mu2>1.5</mu2>
   </gazebo>
 
-  <!-- RR4 friction -->
-  <gazebo reference="RR_link4">
-    <mu1>1.0</mu1>
-    <mu2>1.0</mu2>
-    <minDepth>0.0002</minDepth>
-    <kp  value="1000000.0"/>
-    <kd  value="100.0"/>
+  <gazebo reference="RL_link3">
+    <mu1>1.5</mu1>
+    <mu2>1.5</mu2>
   </gazebo>
-
-  <!-- RL4 friction -->
-  <gazebo reference="RL_link4">
-    <mu1>1.0</mu1>
-    <mu2>1.0</mu2>
-    <minDepth>0.0002</minDepth>
-    <kp  value="1000000.0"/>
-    <kd  value="100.0"/>
-  </gazebo>
-
 
 </robot>

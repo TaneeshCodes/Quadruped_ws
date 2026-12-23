@@ -3,9 +3,10 @@ import signal
 import numpy as np
 
 import rclpy
+from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
 
-from std_msgs.msg import Float64, Bool
+from std_msgs.msg import Float64MultiArray, Bool
 from dingo_interfaces.msg import JointSpace, TaskSpace
 
 from dingo_control.Controller import Controller
@@ -57,28 +58,14 @@ class DingoDriver(Node):
             10
         )
 
-        self.sim_publisher_array = []
+        self.sim_command_pub = None
 
         if self.is_sim:
-            sim_topics = [
-                '/dingo_controller/FR_theta1/command',
-                '/dingo_controller/FR_theta2/command',
-                '/dingo_controller/FR_theta3/command',
-                '/dingo_controller/FL_theta1/command',
-                '/dingo_controller/FL_theta2/command',
-                '/dingo_controller/FL_theta3/command',
-                '/dingo_controller/RR_theta1/command',
-                '/dingo_controller/RR_theta2/command',
-                '/dingo_controller/RR_theta3/command',
-                '/dingo_controller/RL_theta1/command',
-                '/dingo_controller/RL_theta2/command',
-                '/dingo_controller/RL_theta3/command'
-            ]
-
-            for topic in sim_topics:
-                self.sim_publisher_array.append(
-                    self.create_publisher(Float64, topic, 10)
-                )
+            self.sim_command_pub = self.create_publisher(
+                Float64MultiArray,
+                '/dingo_position_controller/commands',
+                10,
+            )
 
         self.hardware_interface = None
         self.imu = None
@@ -263,14 +250,15 @@ class DingoDriver(Node):
             )
 
     def publish_joints_to_sim(self, joint_angles):
-        index = 0
-
-        for col in range(joint_angles.shape[1]):
-            for row in range(joint_angles.shape[0]):
-                msg = Float64()
-                msg.data = float(joint_angles[row, col])
-                self.sim_publisher_array[index].publish(msg)
-                index += 1
+        if self.sim_command_pub is None:
+            return
+        msg = Float64MultiArray()
+        msg.data = [
+            float(joint_angles[row, col])
+            for col in range(joint_angles.shape[1])
+            for row in range(joint_angles.shape[0])
+        ]
+        self.sim_command_pub.publish(msg)
 
 
 def main(args=None):
@@ -279,11 +267,12 @@ def main(args=None):
 
     try:
         rclpy.spin(node)
-    except KeyboardInterrupt:
+    except (KeyboardInterrupt, ExternalShutdownException):
         pass
     finally:
         node.destroy_node()
-        rclpy.shutdown()
+        if rclpy.ok():
+            rclpy.shutdown()
 
 
 if __name__ == '__main__':

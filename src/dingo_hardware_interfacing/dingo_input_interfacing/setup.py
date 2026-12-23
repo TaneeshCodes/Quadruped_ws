@@ -19,4 +19,9 @@ setup(
     maintainer='Dingo ROS2 Migration',
     description='Joystick input interface for the Dingo quadruped robot',
     license='TODO',
+    entry_points={
+        'console_scripts': [
+            'keyboard_input = dingo_input_interfacing.Keyboard:main',
+        ],
+    },
 )
