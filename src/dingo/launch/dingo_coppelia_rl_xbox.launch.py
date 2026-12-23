@@ -10,7 +10,7 @@ def generate_launch_description():
     return LaunchDescription([
         DeclareLaunchArgument(
             'model',
-            default_value='/home/arc/dingo_ws/src/dingo_rl/models/checkpoints/dingo_ppo_65000_steps.zip',
+            default_value='/home/arc/dingo_ws/src/dingo_rl/models/dingo_ppo_omni.zip',
         ),
 
         Node(

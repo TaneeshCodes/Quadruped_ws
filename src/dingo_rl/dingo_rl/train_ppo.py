@@ -9,23 +9,22 @@ from dingo_coppelia_env import DingoCoppeliaEnv
 
 
 def main():
-    parser = argparse.ArgumentParser(description='Train PPO on Dingo in CoppeliaSim')
-    parser.add_argument('--timesteps', type=int, default=20000)
-    parser.add_argument('--target-vx', type=float, default=0.30)
+    parser = argparse.ArgumentParser(description='Train omni-directional PPO on Dingo in CoppeliaSim')
+    parser.add_argument('--timesteps', type=int, default=100000)
     parser.add_argument('--resume', type=str, default=None, help='Path to checkpoint .zip to resume from')
     parser.add_argument('--save-dir', type=str, default=os.path.join(os.path.dirname(__file__), '..', 'models'))
     args = parser.parse_args()
 
     os.makedirs(args.save_dir, exist_ok=True)
-    ckpt_dir = os.path.join(args.save_dir, 'checkpoints')
+    ckpt_dir = os.path.join(args.save_dir, 'checkpoints_omni')
     os.makedirs(ckpt_dir, exist_ok=True)
 
-    env = Monitor(DingoCoppeliaEnv(target_vx=args.target_vx))
+    env = Monitor(DingoCoppeliaEnv())
 
     checkpoint_cb = CheckpointCallback(
         save_freq=5000,
         save_path=ckpt_dir,
-        name_prefix='dingo_ppo',
+        name_prefix='dingo_omni',
     )
 
     if args.resume:
@@ -52,7 +51,7 @@ def main():
             callback=checkpoint_cb,
             reset_num_timesteps=reset_num_timesteps,
         )
-        out_path = os.path.join(args.save_dir, 'dingo_ppo.zip')
+        out_path = os.path.join(args.save_dir, 'dingo_ppo_omni.zip')
         model.save(out_path)
         print(f'Saved trained policy to {out_path}')
     finally:

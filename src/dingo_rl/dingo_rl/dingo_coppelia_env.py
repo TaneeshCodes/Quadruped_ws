@@ -35,22 +35,23 @@ class DingoCoppeliaEnv(gym.Env):
 
     metadata = {'render_modes': ['human']}
 
-    def __init__(self, target_vx=0.30, action_scale=0.35, max_steps=500):
+    def __init__(self, action_scale=0.35, max_steps=500, fixed_cmd=None):
         super().__init__()
 
-        self.target_vx = float(target_vx)
         self.action_scale = float(action_scale)
         self.max_steps = int(max_steps)
+        self.fixed_cmd = fixed_cmd
+        self.cmd = np.zeros(3, dtype=np.float32)  # [vx_cmd, vy_cmd, wz_cmd]
 
         # 12 normalized joint offsets around REST_ANGLES
         self.action_space = spaces.Box(
             low=-1.0, high=1.0, shape=(12,), dtype=np.float32
         )
 
-        # Observation (44): roll, pitch (2) + base lin_vel (3) + base ang_vel (3)
-        # + joint pos err (12) + joint vel (12) + prev_action (12)
+        # Observation (47): roll, pitch (2) + base lin_vel (3) + base ang_vel (3)
+        # + joint pos err (12) + joint vel (12) + prev_action (12) + cmd (3)
         self.observation_space = spaces.Box(
-            low=-np.inf, high=np.inf, shape=(44,), dtype=np.float32
+            low=-np.inf, high=np.inf, shape=(47,), dtype=np.float32
         )
 
         self._connect()
@@ -130,6 +131,7 @@ class DingoCoppeliaEnv(gym.Env):
             q - REST_ANGLES,  # joint offsets from standing pose
             dq,               # joint velocities
             self.prev_action, # previous action
+            self.cmd,         # [vx_cmd, vy_cmd, wz_cmd]
         ]).astype(np.float32)
 
         return obs, pos, ori, body_vel, ang_vel, dq
@@ -168,6 +170,17 @@ class DingoCoppeliaEnv(gym.Env):
         self.step_count = 0
         self.prev_action = np.zeros(12, dtype=np.float32)
 
+        if self.fixed_cmd is not None:
+            self.cmd = np.asarray(self.fixed_cmd, dtype=np.float32)
+        elif self.np_random.random() < 0.15:
+            # Practice standing completely still
+            self.cmd = np.zeros(3, dtype=np.float32)
+        else:
+            vx_c = self.np_random.uniform(-0.35, 0.35)
+            vy_c = self.np_random.uniform(-0.20, 0.20)
+            wz_c = self.np_random.uniform(-0.80, 0.80)
+            self.cmd = np.array([vx_c, vy_c, wz_c], dtype=np.float32)
+
         obs, _, _, _, _, _ = self._get_obs_and_pose()
         return obs, {}
 
@@ -186,7 +199,7 @@ class DingoCoppeliaEnv(gym.Env):
             obs, pos, ori, body_vel, ang_vel, dq = self._get_obs_and_pose()
         except zmq.error.ZMQError:
             self._connect()
-            obs = np.zeros(44, dtype=np.float32)
+            obs = np.zeros(47, dtype=np.float32)
             return obs, 0.0, False, True, {'x': 0.0, 'vx': 0.0, 'z': 0.215, 'zmq_reset': True}
 
         roll, pitch = float(ori[0]), float(ori[1])
@@ -194,19 +207,20 @@ class DingoCoppeliaEnv(gym.Env):
         vx, vy = float(body_vel[0]), float(body_vel[1])
         wz = float(ang_vel[2])
 
-        # Reward components
-        vel_reward = 2.0 * float(np.exp(-((vx - self.target_vx) ** 2) / 0.15))
-        lat_penalty = -0.5 * (vy ** 2)
-        yaw_penalty = -0.2 * (wz ** 2)
+        vx_cmd, vy_cmd, wz_cmd = float(self.cmd[0]), float(self.cmd[1]), float(self.cmd[2])
+
+        # Multi-directional velocity + yaw-rate tracking rewards
+        lin_err2 = (vx - vx_cmd) ** 2 + (vy - vy_cmd) ** 2
+        vel_reward = 2.0 * float(np.exp(-lin_err2 / 0.15))
+        yaw_reward = 1.0 * float(np.exp(-((wz - wz_cmd) ** 2) / 0.30))
         upright_reward = 0.5 - 2.0 * (roll ** 2 + pitch ** 2)
         height_penalty = -5.0 * ((z - 0.215) ** 2)
-        smooth_penalty = -0.02 * float(np.sum((action - self.prev_action) ** 2))
+        smooth_penalty = -0.03 * float(np.sum((action - self.prev_action) ** 2))
         vel_pen = -0.001 * float(np.sum(dq ** 2))
 
         reward = (
             vel_reward
-            + lat_penalty
-            + yaw_penalty
+            + yaw_reward
             + upright_reward
             + height_penalty
             + smooth_penalty

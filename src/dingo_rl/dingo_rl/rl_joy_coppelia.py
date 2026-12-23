@@ -60,15 +60,16 @@ class RLJoyCoppeliaNode(Node):
         self._reset_robot()
 
         self.walking = False
-        self.stick_y = 0.0
+        self.cmd = np.zeros(3, dtype=np.float32)  # [vx_cmd, vy_cmd, wz_cmd]
         self.prev_reset_btn = 0
         self.prev_action = np.zeros(12, dtype=np.float32)
+        self.obs_dim = int(self.model.observation_space.shape[0])
 
         self.joy_sub = self.create_subscription(Joy, '/joy', self._joy_cb, 10)
         self.timer = self.create_timer(1.0 / 50.0, self._tick)
 
         self.get_logger().info(
-            'Ready! Push Left Joystick UP to walk with RL, release to stand, press A to reset pose.'
+            'Ready! Use Left Stick (fwd/back/strafe) and Right Stick (turn), press A to reset pose.'
         )
 
     def _find_base_handle(self):
@@ -111,14 +112,17 @@ class RLJoyCoppeliaNode(Node):
             self.sim.step()
 
     def _joy_cb(self, msg):
-        if len(msg.axes) > 1:
-            self.stick_y = float(msg.axes[1])
-            was_walking = self.walking
-            self.walking = self.stick_y > 0.15
-            if self.walking != was_walking:
-                self.get_logger().info(
-                    'RL Walking: ON' if self.walking else 'RL Walking: OFF (Standing)'
-                )
+        vx = float(msg.axes[1]) * 0.35 * self.speed_scale if len(msg.axes) > 1 else 0.0
+        vy = float(msg.axes[0]) * 0.20 * self.speed_scale if len(msg.axes) > 0 else 0.0
+        wz = float(msg.axes[3]) * 0.80 * self.speed_scale if len(msg.axes) > 3 else 0.0
+
+        self.cmd = np.array([vx, vy, wz], dtype=np.float32)
+        was_walking = self.walking
+        self.walking = bool(np.linalg.norm(self.cmd) > 0.03)
+        if self.walking != was_walking:
+            self.get_logger().info(
+                'RL Walking: ON' if self.walking else 'RL Walking: OFF (Standing)'
+            )
 
         if len(msg.buttons) > 0:
             reset_btn = int(msg.buttons[0])
@@ -148,7 +152,7 @@ class RLJoyCoppeliaNode(Node):
         vy_body = -sy * lin_vel[0] + cy * lin_vel[1]
         body_vel = np.array([vx_body, vy_body, lin_vel[2]], dtype=np.float32)
 
-        return np.concatenate([
+        base_obs = np.concatenate([
             ori[:2],
             body_vel,
             ang_vel,
@@ -156,6 +160,9 @@ class RLJoyCoppeliaNode(Node):
             dq,
             self.prev_action,
         ]).astype(np.float32)
+        if self.obs_dim >= 47:
+            return np.concatenate([base_obs, self.cmd]).astype(np.float32)
+        return base_obs
 
     def _tick(self):
         try:
@@ -163,8 +170,7 @@ class RLJoyCoppeliaNode(Node):
                 obs = self._get_obs()
                 action, _ = self.model.predict(obs, deterministic=True)
                 action = np.clip(np.asarray(action, dtype=np.float32), -1.0, 1.0)
-                throttle = min(1.0, max(0.3, self.stick_y)) * self.speed_scale
-                targets = REST_ANGLES + (self.action_scale * throttle) * action
+                targets = REST_ANGLES + self.action_scale * action
                 self.prev_action = action
             else:
                 self.prev_action = np.zeros(12, dtype=np.float32)
@@ -189,11 +195,11 @@ class RLJoyCoppeliaNode(Node):
 
 def main():
     default_model = (
-        '/home/arc/dingo_ws/src/dingo_rl/models/checkpoints/dingo_ppo_65000_steps.zip'
+        '/home/arc/dingo_ws/src/dingo_rl/models/dingo_ppo_omni.zip'
     )
     parser = argparse.ArgumentParser(description='Control Dingo RL policy with Xbox Joystick')
     parser.add_argument('--model', type=str, default=default_model)
-    parser.add_argument('--speed-scale', type=float, default=0.65)
+    parser.add_argument('--speed-scale', type=float, default=1.0)
     args, unknown = parser.parse_known_args()
 
     rclpy.init(args=unknown)
