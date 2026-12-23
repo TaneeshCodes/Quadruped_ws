@@ -315,8 +315,8 @@ message(STATUS "Execute custom install script")
 
 # begin of custom install code
 
-# install(DIRECTORY "config" "launch" "DESTINATION" "share/dingo_gazebo")
-ament_cmake_symlink_install_directory("/home/arc/dingo_ws/src/dingo_gazebo" DIRECTORY "config" "launch" "DESTINATION" "share/dingo_gazebo")
+# install(DIRECTORY "config" "coppelia" "launch" "DESTINATION" "share/dingo_gazebo")
+ament_cmake_symlink_install_directory("/home/arc/dingo_ws/src/dingo_gazebo" DIRECTORY "config" "coppelia" "launch" "DESTINATION" "share/dingo_gazebo")
 
 # install(FILES "/home/arc/dingo_ws/build/dingo_gazebo/ament_cmake_index/share/ament_index/resource_index/package_run_dependencies/dingo_gazebo" "DESTINATION" "share/ament_index/resource_index/package_run_dependencies")
 ament_cmake_symlink_install_files("/home/arc/dingo_ws/src/dingo_gazebo" FILES "/home/arc/dingo_ws/build/dingo_gazebo/ament_cmake_index/share/ament_index/resource_index/package_run_dependencies/dingo_gazebo" "DESTINATION" "share/ament_index/resource_index/package_run_dependencies")

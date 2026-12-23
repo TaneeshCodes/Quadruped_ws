@@ -2,10 +2,8 @@
 /home/arc/dingo_ws/install/dingo_description/share/dingo_description/launch/__pycache__/dingo_rviz.launch.cpython-312.pyc
 /home/arc/dingo_ws/install/dingo_description/share/dingo_description/launch/__pycache__/dingo_state_publisher.launch.cpython-312.pyc
 /home/arc/dingo_ws/install/dingo_description/share/dingo_description/launch/dingo_rviz.launch.py
-/home/arc/dingo_ws/install/dingo_description/share/dingo_description/launch/dingo_rviz.launch.ros1.bak
 /home/arc/dingo_ws/install/dingo_description/share/dingo_description/launch/dingo_rviz.rviz
 /home/arc/dingo_ws/install/dingo_description/share/dingo_description/launch/dingo_state_publisher.launch.py
-/home/arc/dingo_ws/install/dingo_description/share/dingo_description/launch/dingo_state_publisher.launch.ros1.bak
 /home/arc/dingo_ws/install/dingo_description/share/dingo_description/meshes/FL1_obj.mtl
 /home/arc/dingo_ws/install/dingo_description/share/dingo_description/meshes/FL1_obj.obj
 /home/arc/dingo_ws/install/dingo_description/share/dingo_description/meshes/FL_link1.STL
@@ -61,9 +59,9 @@
 /home/arc/dingo_ws/install/dingo_description/share/dingo_description/meshes/link4_collision.STL
 /home/arc/dingo_ws/install/dingo_description/share/dingo_description/meshes/main.py
 /home/arc/dingo_ws/install/dingo_description/share/dingo_description/meshes/thread.jpg
-/home/arc/dingo_ws/install/dingo_description/share/dingo_description/urdf/dingo copy.urdf
 /home/arc/dingo_ws/install/dingo_description/share/dingo_description/urdf/dingo.urdf
 /home/arc/dingo_ws/install/dingo_description/share/dingo_description/urdf/dingo_description.csv
+/home/arc/dingo_ws/install/dingo_description/share/dingo_description/urdf/dingo_sim.urdf.xacro
 /home/arc/dingo_ws/install/dingo_description/share/ament_index/resource_index/package_run_dependencies/dingo_description
 /home/arc/dingo_ws/install/dingo_description/share/ament_index/resource_index/parent_prefix_path/dingo_description
 /home/arc/dingo_ws/install/dingo_description/share/dingo_description/environment/ament_prefix_path.sh

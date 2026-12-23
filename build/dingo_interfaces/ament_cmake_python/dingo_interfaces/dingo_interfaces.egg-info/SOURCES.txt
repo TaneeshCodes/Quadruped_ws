@@ -4,8 +4,3 @@ dingo_interfaces.egg-info/PKG-INFO
 dingo_interfaces.egg-info/SOURCES.txt
 dingo_interfaces.egg-info/dependency_links.txt
 dingo_interfaces.egg-info/top_level.txt
-dingo_interfaces/msg/__init__.py
-dingo_interfaces/msg/_angle.py
-dingo_interfaces/msg/_electrical_measurements.py
-dingo_interfaces/msg/_joint_space.py
-dingo_interfaces/msg/_task_space.py

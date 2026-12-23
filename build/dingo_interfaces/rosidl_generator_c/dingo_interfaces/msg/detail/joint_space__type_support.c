@@ -4,9 +4,9 @@
 
 #include <string.h>
 
+#include "dingo_interfaces/msg/detail/joint_space__struct.h"
 #include "dingo_interfaces/msg/detail/joint_space__type_support.h"
 #include "rosidl_typesupport_interface/macros.h"
-#include "dingo_interfaces/msg/detail/joint_space__struct.h"
 #include "dingo_interfaces/msg/detail/joint_space__functions.h"
 
 #ifdef __cplusplus

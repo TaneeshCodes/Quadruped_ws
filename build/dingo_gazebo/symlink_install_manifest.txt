@@ -1,5 +1,7 @@
 /home/arc/dingo_ws/install/dingo_gazebo/share/dingo_gazebo/config/controllers.yaml
-/home/arc/dingo_ws/install/dingo_gazebo/share/dingo_gazebo/launch/simulation.launch
+/home/arc/dingo_ws/install/dingo_gazebo/share/dingo_gazebo/coppelia/launch_coppeliasim.sh
+/home/arc/dingo_ws/install/dingo_gazebo/share/dingo_gazebo/coppelia/spawn_dingo.lua
+/home/arc/dingo_ws/install/dingo_gazebo/share/dingo_gazebo/launch/simulation.launch.py
 /home/arc/dingo_ws/install/dingo_gazebo/share/dingo_gazebo/launch/world/normal.world
 /home/arc/dingo_ws/install/dingo_gazebo/share/dingo_gazebo/launch/world/office.world
 /home/arc/dingo_ws/install/dingo_gazebo/share/ament_index/resource_index/package_run_dependencies/dingo_gazebo
