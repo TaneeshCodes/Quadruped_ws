@@ -26,6 +26,9 @@ class InputInterface:
         self.new_command = Command()
         self.developing_command = Command()
 
+        self.smoothed_velocity = np.array([0.0, 0.0])
+        self.smoothed_yaw_rate = 0.0
+
         self.input_subscription = node.create_subscription(
             Joy,
             "joy",
@@ -103,6 +106,21 @@ class InputInterface:
         self.joystick_control_event = 0
 
         message_dt = 1.0 / message_rate
+
+        # Smoothly ramp horizontal velocity and yaw rate to prevent jerks on start/stop/reversal
+        max_lin_step = 1.5 * message_dt
+        vel_diff = self.current_command.horizontal_velocity - self.smoothed_velocity
+        self.smoothed_velocity = self.smoothed_velocity + np.clip(
+            vel_diff, -max_lin_step, max_lin_step
+        )
+        self.current_command.horizontal_velocity = self.smoothed_velocity.copy()
+
+        max_yaw_step = 3.0 * message_dt
+        yaw_diff = self.current_command.yaw_rate - self.smoothed_yaw_rate
+        self.smoothed_yaw_rate = self.smoothed_yaw_rate + float(
+            np.clip(yaw_diff, -max_yaw_step, max_yaw_step)
+        )
+        self.current_command.yaw_rate = self.smoothed_yaw_rate
 
         deadbanded_pitch = deadband(
             self.current_command.pitch,

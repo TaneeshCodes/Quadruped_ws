@@ -2,6 +2,7 @@ package.xml
 setup.cfg
 setup.py
 launch/dingo.launch.py
+launch/dingo_coppelia_rl_xbox.launch.py
 launch/dingo_coppelia_xbox.launch.py
 launch/dingo_gazebo_sim.launch.py
 resource/dingo

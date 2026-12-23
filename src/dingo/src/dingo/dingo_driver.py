@@ -6,6 +6,7 @@ import rclpy
 from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
 
+from geometry_msgs.msg import Vector3
 from std_msgs.msg import Float64MultiArray, Bool
 from dingo_interfaces.msg import JointSpace, TaskSpace
 
@@ -59,11 +60,18 @@ class DingoDriver(Node):
         )
 
         self.sim_command_pub = None
+        self.sim_euler_orientation = np.array([0.0, 0.0, 0.0])
 
         if self.is_sim:
             self.sim_command_pub = self.create_publisher(
                 Float64MultiArray,
                 '/dingo_position_controller/commands',
+                10,
+            )
+            self.sim_imu_sub = self.create_subscription(
+                Vector3,
+                '/sim_imu_euler',
+                self._sim_imu_callback,
                 10,
             )
 
@@ -136,11 +144,12 @@ class DingoDriver(Node):
                 )
                 return
 
-            self.state.euler_orientation = (
-                self.imu.read_orientation()
-                if self.use_imu and self.imu is not None
-                else np.array([0.0, 0.0, 0.0])
-            )
+            if self.use_imu and self.imu is not None:
+                self.state.euler_orientation = self.imu.read_orientation()
+            elif self.is_sim:
+                self.state.euler_orientation = self.sim_euler_orientation
+            else:
+                self.state.euler_orientation = np.array([0.0, 0.0, 0.0])
 
             self.controller.run(self.state, command)
             self.publish_outputs()
@@ -175,6 +184,9 @@ class DingoDriver(Node):
             self.hardware_interface.set_actuator_postions(
                 self.state.joint_angles
             )
+
+    def _sim_imu_callback(self, msg):
+        self.sim_euler_orientation = np.array([msg.x, msg.y, msg.z])
 
     def update_emergency_stop_status(self, msg):
         self.state.currently_estopped = int(bool(msg.data))

@@ -62,15 +62,23 @@ class DingoCoppeliaEnv(gym.Env):
         self.prev_action = np.zeros(12, dtype=np.float32)
 
     def _connect(self):
-        self.client = RemoteAPIClient()
-        try:
-            self.client.socket.setsockopt(zmq.RCVTIMEO, 30000)
-        except Exception:
-            pass
-        self.sim = self.client.require('sim')
-        self.base_handle = self._find_base_handle()
-        self.joint_handles = [self.sim.getObject('/' + j) for j in JOINT_ORDER]
-        self._disable_self_collision()
+        last_err = None
+        for _ in range(5):
+            try:
+                self.client = RemoteAPIClient()
+                try:
+                    self.client.socket.setsockopt(zmq.RCVTIMEO, 30000)
+                except Exception:
+                    pass
+                self.sim = self.client.require('sim')
+                self.base_handle = self._find_base_handle()
+                self.joint_handles = [self.sim.getObject('/' + j) for j in JOINT_ORDER]
+                self._disable_self_collision()
+                return
+            except Exception as exc:
+                last_err = exc
+                time.sleep(2.0)
+        raise last_err
 
     def _find_base_handle(self):
         for candidate in ('/base_link_respondable', '/base_link', '/dingo'):

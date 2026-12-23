@@ -13,13 +13,13 @@ class Configuration:
         self.ps4_deactivated_color = PS4_DEACTIVATED_COLOR    
 
         #################### COMMANDS ####################
-        self.max_x_velocity = 1.2
-        self.max_y_velocity = 0.5
-        self.max_yaw_rate = 2.0
+        self.max_x_velocity = 0.6
+        self.max_y_velocity = 0.35
+        self.max_yaw_rate = 1.5
         self.max_pitch = 30.0 * np.pi / 180.0
         
         #################### MOVEMENT PARAMS ####################
-        self.z_time_constant = 0.02
+        self.z_time_constant = 0.04
         self.z_speed = 0.06  # maximum speed [m/s]
         self.pitch_deadband = 0.05
         self.pitch_time_constant = 0.25
@@ -42,7 +42,7 @@ class Configuration:
 
         #################### SWING ######################
         self.z_coeffs = None
-        self.z_clearance = 0.07
+        self.z_clearance = 0.045
         self.alpha = (
             0.5  # Ratio between touchdown distance and total horizontal stance movement
         )
@@ -51,16 +51,16 @@ class Configuration:
         )
 
         #################### GAIT #######################
-        self.dt = 0.01
+        self.dt = 0.02
         self.num_phases = 4
         self.contact_phases = np.array(
             [[1, 1, 1, 0], [1, 0, 1, 1], [1, 0, 1, 1], [1, 1, 1, 0]]
         )
         self.overlap_time = (
-            0.04  # duration of the phase where all four feet are on the ground
+            0.06  # duration of the phase where all four feet are on the ground
         )
         self.swing_time = (
-            0.07  # duration of the phase when only two feet are on the ground
+            0.14  # duration of the phase when only two feet are on the ground
         )
 
         ######################## GEOMETRY ######################

@@ -2,10 +2,12 @@ import os
 import sys
 import time
 import zmq
+import numpy as np
 
 import rclpy
 from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
+from geometry_msgs.msg import Vector3
 from sensor_msgs.msg import JointState
 from std_msgs.msg import Float64MultiArray
 
@@ -48,6 +50,8 @@ class CoppeliaROS2Bridge(Node):
 
         self.base_handle = self._find_base_handle()
         self.joint_handles = [self.sim.getObject('/' + j) for j in JOINT_ORDER]
+        dt = self.sim.getFloatParam(self.sim.floatparam_simulation_time_step)
+        self.substeps = max(1, int(round(0.02 / max(dt, 1e-4))))
         self._init_robot_in_scene()
 
         self.latest_cmd = list(REST_ANGLES)
@@ -58,6 +62,7 @@ class CoppeliaROS2Bridge(Node):
             10,
         )
         self.joint_pub = self.create_publisher(JointState, '/joint_states', 10)
+        self.imu_pub = self.create_publisher(Vector3, '/sim_imu_euler', 10)
         self.timer = self.create_timer(1.0 / 50.0, self._tick)
 
         self.get_logger().info(
@@ -77,7 +82,7 @@ class CoppeliaROS2Bridge(Node):
             while self.sim.getSimulationState() != self.sim.simulation_stopped:
                 time.sleep(0.02)
 
-        self.sim.setStepping(False)
+        self.sim.setStepping(True)
 
         shapes = self.sim.getObjectsInTree(
             self.base_handle, self.sim.sceneobject_shape, 0
@@ -99,6 +104,8 @@ class CoppeliaROS2Bridge(Node):
             self.sim.setJointTargetPosition(h, q)
 
         self.sim.startSimulation()
+        for _ in range(3):
+            self.sim.step()
 
     def _cmd_callback(self, msg):
         if len(msg.data) == 12:
@@ -108,6 +115,16 @@ class CoppeliaROS2Bridge(Node):
         try:
             for h, q in zip(self.joint_handles, self.latest_cmd):
                 self.sim.setJointTargetPosition(h, q)
+            for _ in range(self.substeps):
+                self.sim.step()
+
+            # Extract body-frame roll, pitch, yaw from 3x4 transform matrix (row-major)
+            m = self.sim.getObjectMatrix(self.base_handle, -1)
+            pitch = -float(np.arcsin(np.clip(m[8], -1.0, 1.0)))
+            roll = float(np.arctan2(m[9], m[10]))
+            yaw = float(np.arctan2(m[4], m[0]))
+            imu_msg = Vector3(x=yaw, y=pitch, z=roll)
+            self.imu_pub.publish(imu_msg)
 
             js = JointState()
             js.header.stamp = self.get_clock().now().to_msg()
@@ -123,6 +140,7 @@ class CoppeliaROS2Bridge(Node):
         try:
             if self.sim.getSimulationState() != self.sim.simulation_stopped:
                 self.sim.stopSimulation()
+            self.sim.setStepping(False)
         except Exception:
             pass
         super().destroy_node()
