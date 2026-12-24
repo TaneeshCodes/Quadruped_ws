@@ -178,8 +178,8 @@ class Controller:
             state.behavior_state = BehaviorState.TROT
         elif (
             state.behavior_state == BehaviorState.TROT
-            and np.linalg.norm(command.horizontal_velocity) <= 0.05
-            and abs(command.yaw_rate) <= 0.05
+            and np.linalg.norm(command.horizontal_velocity) < 0.02
+            and abs(command.yaw_rate) < 0.02
         ):
             state.behavior_state = BehaviorState.REST
 
@@ -227,10 +227,16 @@ class Controller:
                 )
             )
 
-            state.foot_locations = (
+            target_rest_feet = (
                 self.config.default_stance
                 + np.array([0, 0, command.height])[:, np.newaxis]
             )
+            if np.all(state.foot_locations == 0):
+                state.foot_locations = target_rest_feet
+            else:
+                state.foot_locations = (
+                    0.25 * target_rest_feet + 0.75 * state.foot_locations
+                )
 
             # Apply commanded body rotation.
             rotated_foot_locations = (

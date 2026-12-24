@@ -25,13 +25,13 @@ class SwingController:
         return R @ self.config.default_stance[:, leg_index] + delta_p
 
 
-    def swing_height(self, swing_phase, triangular=True):
+    def swing_height(self, swing_phase, triangular=False):
         if triangular:
             if swing_phase < 0.5:
-                swing_height_ = swing_phase / 0.5 * self.config.z_clearance
-            else:
-                swing_height_ = self.config.z_clearance * (1 - (swing_phase - 0.5) / 0.5)
-        return swing_height_
+                return swing_phase / 0.5 * self.config.z_clearance
+            return self.config.z_clearance * (1.0 - (swing_phase - 0.5) / 0.5)
+        # Smooth raised-cosine arc: zero vertical velocity at liftoff, apex, and touchdown
+        return 0.5 * self.config.z_clearance * (1.0 - np.cos(2.0 * np.pi * swing_phase))
 
 
     def next_foot_location(

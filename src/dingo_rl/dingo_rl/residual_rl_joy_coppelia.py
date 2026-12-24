@@ -16,6 +16,7 @@ from dingo_control.Controller import Controller
 from dingo_control.Command import Command
 from dingo_control.Kinematics import four_legs_inverse_kinematics
 from dingo_control.State import State, BehaviorState
+from bno085_sim import SimulatedBNO085
 
 DEFAULT_ZMQ_CLIENT_PATH = os.path.expanduser(
     '~/Downloads/CoppeliaSim_Edu_V4_11_0_rev2_Ubuntu24_04/programming/zmqRemoteApi/clients/python/src'
@@ -84,12 +85,15 @@ class ResidualRLJoyCoppeliaNode(Node):
         self.joint_handles = [self.sim.getObject('/' + j) for j in JOINT_ORDER]
         dt = self.sim.getFloatParam(self.sim.floatparam_simulation_time_step)
         self.substeps = max(1, int(round(0.02 / max(dt, 1e-4))))
+
+        self.imu = SimulatedBNO085(dt=0.02, add_noise=False, use_latency=False)
         self._reset_robot()
 
         self.target_cmd = np.zeros(3, dtype=np.float32)
         self.smoothed_cmd = np.zeros(3, dtype=np.float32)
         self.prev_reset_btn = 0
         self.prev_action = np.zeros(12, dtype=np.float32)
+        self.filtered_action = np.zeros(12, dtype=np.float32)
 
         self.joy_sub = self.create_subscription(Joy, '/joy', self._joy_cb, 10)
         self.timer = self.create_timer(1.0 / 50.0, self._tick)
@@ -138,6 +142,8 @@ class ResidualRLJoyCoppeliaNode(Node):
             + np.array([0.0, 0.0, self.state.height])[:, np.newaxis]
         )
         self.prev_action = np.zeros(12, dtype=np.float32)
+        self.filtered_action = np.zeros(12, dtype=np.float32)
+        self.imu.reset()
         self.sim.startSimulation()
         for _ in range(3):
             self.sim.step()
@@ -169,8 +175,10 @@ class ResidualRLJoyCoppeliaNode(Node):
             diff = self.target_cmd - self.smoothed_cmd
             self.smoothed_cmd = self.smoothed_cmd + np.clip(diff, -max_step, max_step)
 
-            euler_ypr = self._get_body_euler()
-            self.state.euler_orientation = euler_ypr
+            euler_ypr, gyro_b, lin_accel_b, _ = self.imu.read(self.sim, self.base_handle)
+            # Keep base analytical gait free of 50 Hz tilt-feedback shaking;
+            # BNO085 IMU still feeds the RL observation below.
+            self.state.euler_orientation = np.array([0.0, 0.0, 0.0])
 
             command = Command()
             command.horizontal_velocity = np.array([self.smoothed_cmd[0], self.smoothed_cmd[1]])
@@ -178,32 +186,20 @@ class ResidualRLJoyCoppeliaNode(Node):
             command.height = -0.20
 
             moving = (
-                np.linalg.norm(command.horizontal_velocity) > 0.03
-                or abs(command.yaw_rate) > 0.03
+                np.linalg.norm(command.horizontal_velocity) > 0.05
+                or abs(command.yaw_rate) > 0.05
             )
-            self.state.behavior_state = BehaviorState.TROT if moving else BehaviorState.REST
             self.controller.run(self.state, command)
             q_base = joint_matrix_to_flat(self.state.joint_angles)
 
             if self.model is not None and moving:
-                lin_vel, ang_vel = self.sim.getObjectVelocity(self.base_handle)
-                lin_vel = np.array(lin_vel, dtype=np.float32)
-                ang_vel = np.array(ang_vel, dtype=np.float32)
                 q = np.array([self.sim.getJointPosition(h) for h in self.joint_handles], dtype=np.float32)
                 dq = np.array([self.sim.getJointVelocity(h) for h in self.joint_handles], dtype=np.float32)
 
-                yaw = float(euler_ypr[0])
-                cy, sy = np.cos(yaw), np.sin(yaw)
-                body_vel = np.array([
-                    cy * lin_vel[0] + sy * lin_vel[1],
-                    -sy * lin_vel[0] + cy * lin_vel[1],
-                    lin_vel[2],
-                ], dtype=np.float32)
-
                 obs = np.concatenate([
                     np.array([euler_ypr[2], euler_ypr[1]], dtype=np.float32),
-                    body_vel,
-                    ang_vel,
+                    lin_accel_b,
+                    gyro_b,
                     q - q_base,
                     dq,
                     self.prev_action,
@@ -213,9 +209,11 @@ class ResidualRLJoyCoppeliaNode(Node):
                 action, _ = self.model.predict(obs, deterministic=True)
                 action = np.clip(np.asarray(action, dtype=np.float32), -1.0, 1.0)
                 self.prev_action = action
-                targets = q_base + self.residual_scale * action
+                self.filtered_action = 0.2 * action + 0.8 * self.filtered_action
+                targets = q_base + self.residual_scale * self.filtered_action
             else:
                 self.prev_action = np.zeros(12, dtype=np.float32)
+                self.filtered_action = np.zeros(12, dtype=np.float32)
                 targets = q_base
 
             for h, q_tgt in zip(self.joint_handles, targets):
@@ -239,10 +237,11 @@ def main():
     default_model = '/home/arc/dingo_ws/src/dingo_rl/models/dingo_ppo_residual.zip'
     parser = argparse.ArgumentParser(description='Combined Analytical + Residual RL Xbox control')
     parser.add_argument('--model', type=str, default=default_model)
+    parser.add_argument('--residual-scale', type=float, default=0.015)
     args, unknown = parser.parse_known_args()
 
     rclpy.init(args=unknown)
-    node = ResidualRLJoyCoppeliaNode(args.model)
+    node = ResidualRLJoyCoppeliaNode(args.model, residual_scale=args.residual_scale)
     try:
         rclpy.spin(node)
     except (KeyboardInterrupt, ExternalShutdownException):

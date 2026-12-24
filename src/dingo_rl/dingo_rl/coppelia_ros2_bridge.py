@@ -55,6 +55,7 @@ class CoppeliaROS2Bridge(Node):
         self._init_robot_in_scene()
 
         self.latest_cmd = list(REST_ANGLES)
+        self.prev_cmd = list(REST_ANGLES)
         self.cmd_sub = self.create_subscription(
             Float64MultiArray,
             '/dingo_position_controller/commands',
@@ -113,10 +114,13 @@ class CoppeliaROS2Bridge(Node):
 
     def _tick(self):
         try:
-            for h, q in zip(self.joint_handles, self.latest_cmd):
-                self.sim.setJointTargetPosition(h, q)
-            for _ in range(self.substeps):
+            n_sub = max(1, self.substeps)
+            for s in range(1, n_sub + 1):
+                alpha = s / float(n_sub)
+                for h, q0, q1 in zip(self.joint_handles, self.prev_cmd, self.latest_cmd):
+                    self.sim.setJointTargetPosition(h, q0 + alpha * (q1 - q0))
                 self.sim.step()
+            self.prev_cmd = list(self.latest_cmd)
 
             # Extract body-frame roll, pitch, yaw from 3x4 transform matrix (row-major)
             m = self.sim.getObjectMatrix(self.base_handle, -1)

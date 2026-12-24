@@ -146,8 +146,6 @@ class DingoDriver(Node):
 
             if self.use_imu and self.imu is not None:
                 self.state.euler_orientation = self.imu.read_orientation()
-            elif self.is_sim:
-                self.state.euler_orientation = self.sim_euler_orientation
             else:
                 self.state.euler_orientation = np.array([0.0, 0.0, 0.0])
 

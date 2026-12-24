@@ -5,7 +5,7 @@ set(dingo_peripheral_interfacing_BUILD_DEPENDS "rclpy" "std_msgs" "dingo_interfa
 set(dingo_peripheral_interfacing_BUILDTOOL_DEPENDS "ament_cmake")
 set(dingo_peripheral_interfacing_BUILD_EXPORT_DEPENDS "rclpy" "std_msgs" "dingo_interfaces")
 set(dingo_peripheral_interfacing_BUILDTOOL_EXPORT_DEPENDS )
-set(dingo_peripheral_interfacing_EXEC_DEPENDS "python3-numpy" "python3-serial" "python3-rpi.gpio" "python3-pil" "python3-spidev" "python3-adafruit-circuitpython-bno055" "python3-adafruit-blinka" "rclpy" "std_msgs" "dingo_interfaces")
+set(dingo_peripheral_interfacing_EXEC_DEPENDS "python3-numpy" "python3-serial" "python3-rpi.gpio" "python3-pil" "python3-spidev" "python3-adafruit-circuitpython-bno055" "python3-adafruit-circuitpython-bno08x" "python3-adafruit-blinka" "rclpy" "std_msgs" "dingo_interfaces")
 set(dingo_peripheral_interfacing_TEST_DEPENDS )
 set(dingo_peripheral_interfacing_GROUP_DEPENDS )
 set(dingo_peripheral_interfacing_MEMBER_OF_GROUPS )

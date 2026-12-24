@@ -10,8 +10,10 @@ if [ ! -x "$COPPELIA_DIR/coppeliaSim.sh" ]; then
   exit 1
 fi
 
-# Generate a URDF with resolved absolute mesh paths for CoppeliaSim's URDF importer
+# Generate a URDF with resolved mesh paths and pure sphere foot collisions for stable Bullet contact
 xacro "$DINGO_DESC_DIR/urdf/dingo.urdf" effort_limit:=10 \
-  | sed "s|package://dingo_description|$DINGO_DESC_DIR|g" > /tmp/dingo_coppelia.urdf
+  | sed "s|package://dingo_description|$DINGO_DESC_DIR|g" \
+  | sed 's|<mesh filename="[^"]*link4_collision\.STL"[[:space:]]*/>|<sphere radius="0.015"/>|g' \
+  > /tmp/dingo_coppelia.urdf
 
 exec "$COPPELIA_DIR/coppeliaSim.sh" -c "dofile('$SCRIPT_DIR/spawn_dingo.lua')"

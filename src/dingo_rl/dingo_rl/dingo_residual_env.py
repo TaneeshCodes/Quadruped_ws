@@ -11,6 +11,7 @@ from dingo_control.Controller import Controller
 from dingo_control.Command import Command
 from dingo_control.Kinematics import four_legs_inverse_kinematics
 from dingo_control.State import State, BehaviorState
+from bno085_sim import SimulatedBNO085
 
 DEFAULT_ZMQ_CLIENT_PATH = os.path.expanduser(
     '~/Downloads/CoppeliaSim_Edu_V4_11_0_rev2_Ubuntu24_04/programming/zmqRemoteApi/clients/python/src'
@@ -107,6 +108,7 @@ class DingoResidualCoppeliaEnv(gym.Env):
         dt = self.sim.getFloatParam(self.sim.floatparam_simulation_time_step)
         self.substeps = max(1, int(round(0.02 / max(dt, 1e-4))))
 
+        self.imu = SimulatedBNO085(dt=0.02, add_noise=True, use_latency=True)
         self.step_count = 0
         self.prev_action = np.zeros(12, dtype=np.float32)
         self.last_q_base = REST_ANGLES.copy()
@@ -168,31 +170,24 @@ class DingoResidualCoppeliaEnv(gym.Env):
 
     def _get_obs_and_pose(self):
         pos = np.array(self.sim.getObjectPosition(self.base_handle, -1), dtype=np.float32)
-        euler_ypr = self._get_body_euler()
-        lin_vel, ang_vel = self.sim.getObjectVelocity(self.base_handle)
-        lin_vel = np.array(lin_vel, dtype=np.float32)
-        ang_vel = np.array(ang_vel, dtype=np.float32)
+        euler_ypr, gyro_b, lin_accel_b, body_vel = self.imu.read(
+            self.sim, self.base_handle, self.np_random
+        )
 
         q = np.array([self.sim.getJointPosition(h) for h in self.joint_handles], dtype=np.float32)
         dq = np.array([self.sim.getJointVelocity(h) for h in self.joint_handles], dtype=np.float32)
 
-        yaw = float(euler_ypr[0])
-        cy, sy = np.cos(yaw), np.sin(yaw)
-        vx_body = cy * lin_vel[0] + sy * lin_vel[1]
-        vy_body = -sy * lin_vel[0] + cy * lin_vel[1]
-        body_vel = np.array([vx_body, vy_body, lin_vel[2]], dtype=np.float32)
-
         obs = np.concatenate([
-            np.array([euler_ypr[2], euler_ypr[1]], dtype=np.float32),  # roll, pitch
-            body_vel,
-            ang_vel,
+            np.array([euler_ypr[2], euler_ypr[1]], dtype=np.float32),  # roll, pitch (BNO085)
+            lin_accel_b,                                               # ax, ay, az (BNO085)
+            gyro_b,                                                    # wx, wy, wz (BNO085)
             q - self.last_q_base,
             dq,
             self.prev_action,
             self.cmd,
         ]).astype(np.float32)
 
-        return obs, pos, euler_ypr, body_vel, ang_vel, dq
+        return obs, pos, euler_ypr, body_vel, gyro_b, dq
 
     def reset(self, seed=None, options=None):
         super().reset(seed=seed)
@@ -242,6 +237,7 @@ class DingoResidualCoppeliaEnv(gym.Env):
         self.step_count = 0
         self.prev_action = np.zeros(12, dtype=np.float32)
         self.last_q_base = REST_ANGLES.copy()
+        self.imu.reset(self.np_random)
         obs, _, _, _, _, _ = self._get_obs_and_pose()
         return obs, {}
 
