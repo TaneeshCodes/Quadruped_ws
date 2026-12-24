@@ -53,7 +53,7 @@ def joint_matrix_to_flat(joint_angles):
 class ResidualRLJoyCoppeliaNode(Node):
     """Combines Dingo's analytical IK/trot Controller with Residual RL in CoppeliaSim."""
 
-    def __init__(self, model_path, residual_scale=0.015):
+    def __init__(self, model_path, residual_scale=0.05):
         super().__init__('residual_rl_joy_coppelia')
 
         self.residual_scale = float(residual_scale)
@@ -209,7 +209,7 @@ class ResidualRLJoyCoppeliaNode(Node):
                 action, _ = self.model.predict(obs, deterministic=True)
                 action = np.clip(np.asarray(action, dtype=np.float32), -1.0, 1.0)
                 self.prev_action = action
-                self.filtered_action = 0.2 * action + 0.8 * self.filtered_action
+                self.filtered_action = 0.5 * action + 0.5 * self.filtered_action
                 targets = q_base + self.residual_scale * self.filtered_action
             else:
                 self.prev_action = np.zeros(12, dtype=np.float32)
@@ -237,7 +237,7 @@ def main():
     default_model = '/home/arc/dingo_ws/src/dingo_rl/models/dingo_ppo_residual.zip'
     parser = argparse.ArgumentParser(description='Combined Analytical + Residual RL Xbox control')
     parser.add_argument('--model', type=str, default=default_model)
-    parser.add_argument('--residual-scale', type=float, default=0.015)
+    parser.add_argument('--residual-scale', type=float, default=0.05)
     args, unknown = parser.parse_known_args()
 
     rclpy.init(args=unknown)

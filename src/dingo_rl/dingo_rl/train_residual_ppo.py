@@ -10,7 +10,9 @@ from dingo_residual_env import DingoResidualCoppeliaEnv
 
 def main():
     parser = argparse.ArgumentParser(description='Train Residual PPO on top of analytical Dingo gait')
-    parser.add_argument('--timesteps', type=int, default=20000)
+    parser.add_argument('--timesteps', type=int, default=100000)
+    parser.add_argument('--vx-min', type=float, default=-0.35)
+    parser.add_argument('--vx-max', type=float, default=0.0)
     parser.add_argument('--resume', type=str, default=None, help='Path to checkpoint .zip to resume from')
     parser.add_argument('--save-dir', type=str, default=os.path.join(os.path.dirname(__file__), '..', 'models'))
     args = parser.parse_args()
@@ -19,7 +21,7 @@ def main():
     ckpt_dir = os.path.join(args.save_dir, 'checkpoints_residual')
     os.makedirs(ckpt_dir, exist_ok=True)
 
-    env = Monitor(DingoResidualCoppeliaEnv())
+    env = Monitor(DingoResidualCoppeliaEnv(vx_range=(args.vx_min, args.vx_max)))
 
     checkpoint_cb = CheckpointCallback(
         save_freq=5000,

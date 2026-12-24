@@ -78,12 +78,19 @@ class DingoResidualCoppeliaEnv(gym.Env):
 
     metadata = {'render_modes': ['human']}
 
-    def __init__(self, residual_scale=0.05, max_steps=500, fixed_cmd=None):
+    def __init__(
+        self,
+        residual_scale=0.05,
+        max_steps=500,
+        fixed_cmd=None,
+        vx_range=(-0.30, 0.30),
+    ):
         super().__init__()
 
         self.residual_scale = float(residual_scale)
         self.max_steps = int(max_steps)
         self.fixed_cmd = fixed_cmd
+        self.vx_range = tuple(float(x) for x in vx_range)
         self.cmd = np.zeros(3, dtype=np.float32)  # [vx_cmd, vy_cmd, wz_cmd]
 
         self.action_space = spaces.Box(
@@ -202,7 +209,7 @@ class DingoResidualCoppeliaEnv(gym.Env):
         elif self.np_random.random() < 0.10:
             self.cmd = np.zeros(3, dtype=np.float32)
         else:
-            vx_c = self.np_random.uniform(-0.30, 0.30)
+            vx_c = self.np_random.uniform(self.vx_range[0], self.vx_range[1])
             vy_c = self.np_random.uniform(-0.15, 0.15)
             wz_c = self.np_random.uniform(-0.70, 0.70)
             self.cmd = np.array([vx_c, vy_c, wz_c], dtype=np.float32)
@@ -274,8 +281,8 @@ class DingoResidualCoppeliaEnv(gym.Env):
         yaw_reward = 1.0 * float(np.exp(-((wz - wz_cmd) ** 2) / 0.30))
         upright_reward = 0.5 - 2.0 * (roll ** 2 + pitch ** 2)
         height_penalty = -5.0 * ((z - 0.215) ** 2)
-        residual_pen = -0.05 * float(np.sum(action ** 2))
-        smooth_penalty = -0.03 * float(np.sum((action - self.prev_action) ** 2))
+        residual_pen = -0.08 * float(np.sum(action ** 2))
+        smooth_penalty = -0.10 * float(np.sum((action - self.prev_action) ** 2))
 
         reward = (
             vel_reward
