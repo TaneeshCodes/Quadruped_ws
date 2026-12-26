@@ -30,6 +30,15 @@ JOINT_ORDER = [
     'RL_theta1', 'RL_theta2', 'RL_theta3',
 ]
 
+# CoppeliaSim simURDF.import ignores axis="0 0 -1" on FR_theta1/RR_theta1,
+# so negate those two joints at the sim boundary to match Kinematics.py.
+JOINT_SIGNS = np.array([
+    -1.0, 1.0, 1.0,
+    1.0, 1.0, 1.0,
+    -1.0, 1.0, 1.0,
+    1.0, 1.0, 1.0,
+], dtype=np.float32)
+
 REST_ANGLES = np.array([
     0.0, 0.9282, -0.2813,
     0.0, 0.9282, -0.2813,
@@ -192,8 +201,8 @@ class DingoResidualCoppeliaEnv(gym.Env):
             self.sim, self.base_handle, self.np_random
         )
 
-        q = np.array([self.sim.getJointPosition(h) for h in self.joint_handles], dtype=np.float32)
-        dq = np.array([self.sim.getJointVelocity(h) for h in self.joint_handles], dtype=np.float32)
+        q = np.array([self.sim.getJointPosition(h) for h in self.joint_handles], dtype=np.float32) * JOINT_SIGNS
+        dq = np.array([self.sim.getJointVelocity(h) for h in self.joint_handles], dtype=np.float32) * JOINT_SIGNS
 
         obs = np.concatenate([
             np.array([euler_ypr[2], euler_ypr[1]], dtype=np.float32),  # roll, pitch (BNO085)
@@ -241,12 +250,12 @@ class DingoResidualCoppeliaEnv(gym.Env):
                 self.sim.setObjectPosition(self.base_handle, -1, [0.0, 0.0, 0.25])
                 self.sim.setObjectOrientation(self.base_handle, -1, [0.0, 0.0, 0.0])
 
-                for h, q in zip(self.joint_handles, REST_ANGLES):
+                for h, q, sgn in zip(self.joint_handles, REST_ANGLES, JOINT_SIGNS):
                     self.sim.setObjectInt32Param(
                         h, self.sim.jointintparam_dynctrlmode, self.sim.jointdynctrl_position
                     )
-                    self.sim.setJointPosition(h, float(q))
-                    self.sim.setJointTargetPosition(h, float(q))
+                    self.sim.setJointPosition(h, float(sgn * q))
+                    self.sim.setJointTargetPosition(h, float(sgn * q))
 
                 self.sim.startSimulation()
                 for _ in range(3):
@@ -278,8 +287,8 @@ class DingoResidualCoppeliaEnv(gym.Env):
             self.last_q_base = q_base
             targets = q_base + self.residual_scale * joint_res
 
-            for h, q_tgt in zip(self.joint_handles, targets):
-                self.sim.setJointTargetPosition(h, float(q_tgt))
+            for h, q_tgt, sgn in zip(self.joint_handles, targets, JOINT_SIGNS):
+                self.sim.setJointTargetPosition(h, float(sgn * q_tgt))
 
             for _ in range(self.substeps):
                 self.sim.step()

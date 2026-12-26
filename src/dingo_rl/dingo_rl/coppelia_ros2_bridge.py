@@ -27,6 +27,15 @@ JOINT_ORDER = [
     'RL_theta1', 'RL_theta2', 'RL_theta3',
 ]
 
+# CoppeliaSim simURDF.import ignores axis="0 0 -1" on FR_theta1/RR_theta1,
+# so negate those two joints at the sim boundary to match Kinematics.py.
+JOINT_SIGNS = [
+    -1.0, 1.0, 1.0,
+    1.0, 1.0, 1.0,
+    -1.0, 1.0, 1.0,
+    1.0, 1.0, 1.0,
+]
+
 REST_ANGLES = [
     0.0, 0.9282, -0.2813,
     0.0, 0.9282, -0.2813,
@@ -98,12 +107,12 @@ class CoppeliaROS2Bridge(Node):
         self.sim.setObjectPosition(self.base_handle, -1, [0.0, 0.0, 0.25])
         self.sim.setObjectOrientation(self.base_handle, -1, [0.0, 0.0, 0.0])
 
-        for h, q in zip(self.joint_handles, REST_ANGLES):
+        for h, q, s in zip(self.joint_handles, REST_ANGLES, JOINT_SIGNS):
             self.sim.setObjectInt32Param(
                 h, self.sim.jointintparam_dynctrlmode, self.sim.jointdynctrl_position
             )
-            self.sim.setJointPosition(h, q)
-            self.sim.setJointTargetPosition(h, q)
+            self.sim.setJointPosition(h, s * q)
+            self.sim.setJointTargetPosition(h, s * q)
 
         self.sim.startSimulation()
         for _ in range(3):
@@ -119,8 +128,8 @@ class CoppeliaROS2Bridge(Node):
             n_sub = max(1, self.substeps)
             for s in range(1, n_sub + 1):
                 alpha = s / float(n_sub)
-                for h, q0, q1 in zip(self.joint_handles, self.prev_cmd, self.latest_cmd):
-                    self.sim.setJointTargetPosition(h, q0 + alpha * (q1 - q0))
+                for h, q0, q1, sgn in zip(self.joint_handles, self.prev_cmd, self.latest_cmd, JOINT_SIGNS):
+                    self.sim.setJointTargetPosition(h, sgn * (q0 + alpha * (q1 - q0)))
                 self.sim.step()
             self.prev_cmd = list(self.latest_cmd)
 
@@ -136,8 +145,8 @@ class CoppeliaROS2Bridge(Node):
             js.header.stamp = self.get_clock().now().to_msg()
             js.header.frame_id = 'base_link'
             js.name = list(JOINT_ORDER)
-            js.position = [float(self.sim.getJointPosition(h)) for h in self.joint_handles]
-            js.velocity = [float(self.sim.getJointVelocity(h)) for h in self.joint_handles]
+            js.position = [sgn * float(self.sim.getJointPosition(h)) for h, sgn in zip(self.joint_handles, JOINT_SIGNS)]
+            js.velocity = [sgn * float(self.sim.getJointVelocity(h)) for h, sgn in zip(self.joint_handles, JOINT_SIGNS)]
             self.joint_pub.publish(js)
         except zmq.error.ZMQError as exc:
             self.get_logger().warning(f'ZMQ warning: {exc}')
