@@ -12,6 +12,7 @@ from dingo_control.Command import Command
 from dingo_control.Kinematics import four_legs_inverse_kinematics
 from dingo_control.State import State, BehaviorState
 from bno085_sim import SimulatedBNO085
+from stairs_helper import ensure_stairs, stair_surface_height
 
 DEFAULT_ZMQ_CLIENT_PATH = os.path.expanduser(
     '~/Downloads/CoppeliaSim_Edu_V4_11_0_rev2_Ubuntu24_04/programming/zmqRemoteApi/clients/python/src'
@@ -83,7 +84,9 @@ class DingoResidualCoppeliaEnv(gym.Env):
         residual_scale=0.05,
         max_steps=500,
         fixed_cmd=None,
-        vx_range=(-0.30, 0.30),
+        vx_range=(-0.35, 0.45),
+        wz_range=(-1.0, 1.0),
+        stairs=False,
     ):
         super().__init__()
 
@@ -91,16 +94,22 @@ class DingoResidualCoppeliaEnv(gym.Env):
         self.max_steps = int(max_steps)
         self.fixed_cmd = fixed_cmd
         self.vx_range = tuple(float(x) for x in vx_range)
+        self.wz_range = tuple(float(x) for x in wz_range)
+        self.stairs = bool(stairs)
         self.cmd = np.zeros(3, dtype=np.float32)  # [vx_cmd, vy_cmd, wz_cmd]
 
+        act_dim = 14 if self.stairs else 12
         self.action_space = spaces.Box(
-            low=-1.0, high=1.0, shape=(12,), dtype=np.float32
+            low=-1.0, high=1.0, shape=(act_dim,), dtype=np.float32
         )
+        obs_dim = 49 if self.stairs else 47
         self.observation_space = spaces.Box(
-            low=-np.inf, high=np.inf, shape=(47,), dtype=np.float32
+            low=-np.inf, high=np.inf, shape=(obs_dim,), dtype=np.float32
         )
 
         self.config = Configuration()
+        if stairs:
+            self.config.z_clearance = 0.065
         self.dummy_node = _DummyNode()
         self.controller = Controller(
             self.dummy_node, self.config, four_legs_inverse_kinematics
@@ -112,12 +121,12 @@ class DingoResidualCoppeliaEnv(gym.Env):
         )
 
         self._connect()
-        dt = self.sim.getFloatParam(self.sim.floatparam_simulation_time_step)
-        self.substeps = max(1, int(round(0.02 / max(dt, 1e-4))))
+        self.substeps = 1
 
         self.imu = SimulatedBNO085(dt=0.02, add_noise=True, use_latency=True)
         self.step_count = 0
-        self.prev_action = np.zeros(12, dtype=np.float32)
+        self.highest_stair_idx = 0
+        self.prev_action = np.zeros(act_dim, dtype=np.float32)
         self.last_q_base = REST_ANGLES.copy()
 
     def _connect(self):
@@ -163,12 +172,14 @@ class DingoResidualCoppeliaEnv(gym.Env):
         yaw = float(np.arctan2(m[4], m[0]))
         return np.array([yaw, pitch, roll], dtype=np.float32)
 
-    def _step_base_controller(self, euler_ypr):
-        self.state.euler_orientation = euler_ypr
+    def _step_base_controller(self, euler_ypr, body_pitch=0.0, body_height=-0.20):
+        # Keep analytical base gait free of raw IMU tilt shaking
+        self.state.euler_orientation = np.array([0.0, 0.0, 0.0])
         command = Command()
         command.horizontal_velocity = np.array([self.cmd[0], self.cmd[1]])
         command.yaw_rate = float(self.cmd[2])
-        command.height = -0.20
+        command.pitch = float(np.clip(body_pitch, -0.30, 0.30))
+        command.height = float(np.clip(body_height, -0.24, -0.14))
 
         moving = np.linalg.norm(command.horizontal_velocity) > 0.03 or abs(command.yaw_rate) > 0.03
         self.state.behavior_state = BehaviorState.TROT if moving else BehaviorState.REST
@@ -210,8 +221,8 @@ class DingoResidualCoppeliaEnv(gym.Env):
             self.cmd = np.zeros(3, dtype=np.float32)
         else:
             vx_c = self.np_random.uniform(self.vx_range[0], self.vx_range[1])
-            vy_c = self.np_random.uniform(-0.15, 0.15)
-            wz_c = self.np_random.uniform(-0.70, 0.70)
+            vy_c = 0.0
+            wz_c = self.np_random.uniform(self.wz_range[0], self.wz_range[1])
             self.cmd = np.array([vx_c, vy_c, wz_c], dtype=np.float32)
 
         for attempt in range(2):
@@ -222,6 +233,11 @@ class DingoResidualCoppeliaEnv(gym.Env):
                         time.sleep(0.02)
 
                 self.sim.setStepping(True)
+                self.sim.setFloatParam(self.sim.floatparam_simulation_time_step, 0.02)
+                dt = self.sim.getFloatParam(self.sim.floatparam_simulation_time_step)
+                self.substeps = max(1, int(round(0.02 / max(dt, 1e-4))))
+                if self.stairs:
+                    ensure_stairs(self.sim)
                 self.sim.setObjectPosition(self.base_handle, -1, [0.0, 0.0, 0.25])
                 self.sim.setObjectOrientation(self.base_handle, -1, [0.0, 0.0, 0.0])
 
@@ -242,7 +258,9 @@ class DingoResidualCoppeliaEnv(gym.Env):
                 self._connect()
 
         self.step_count = 0
-        self.prev_action = np.zeros(12, dtype=np.float32)
+        self.highest_stair_idx = 0
+        act_dim = 14 if self.stairs else 12
+        self.prev_action = np.zeros(act_dim, dtype=np.float32)
         self.last_q_base = REST_ANGLES.copy()
         self.imu.reset(self.np_random)
         obs, _, _, _, _, _ = self._get_obs_and_pose()
@@ -250,11 +268,15 @@ class DingoResidualCoppeliaEnv(gym.Env):
 
     def step(self, action):
         action = np.clip(np.asarray(action, dtype=np.float32), -1.0, 1.0)
+        joint_res = action[:12]
+        body_pitch = 0.25 * float(action[12]) if self.stairs and len(action) >= 14 else 0.0
+        body_height = -0.19 + 0.04 * float(action[13]) if self.stairs and len(action) >= 14 else -0.20
+
         try:
             euler_ypr = self._get_body_euler()
-            q_base = self._step_base_controller(euler_ypr)
+            q_base = self._step_base_controller(euler_ypr, body_pitch=body_pitch, body_height=body_height)
             self.last_q_base = q_base
-            targets = q_base + self.residual_scale * action
+            targets = q_base + self.residual_scale * joint_res
 
             for h, q_tgt in zip(self.joint_handles, targets):
                 self.sim.setJointTargetPosition(h, float(q_tgt))
@@ -266,23 +288,49 @@ class DingoResidualCoppeliaEnv(gym.Env):
             obs, pos, euler_ypr, body_vel, ang_vel, dq = self._get_obs_and_pose()
         except zmq.error.ZMQError:
             self._connect()
-            obs = np.zeros(47, dtype=np.float32)
+            obs = np.zeros(49 if self.stairs else 47, dtype=np.float32)
             return obs, 0.0, False, True, {'x': 0.0, 'vx': 0.0, 'z': 0.215, 'zmq_reset': True}
 
         roll, pitch = float(euler_ypr[2]), float(euler_ypr[1])
         z = float(pos[2])
-        vx, vy = float(body_vel[0]), float(body_vel[1])
-        wz = float(ang_vel[2])
+        vx, vy, vz = float(body_vel[0]), float(body_vel[1]), float(body_vel[2])
+        wx, wy, wz = float(ang_vel[0]), float(ang_vel[1]), float(ang_vel[2])
 
         vx_cmd, vy_cmd, wz_cmd = float(self.cmd[0]), float(self.cmd[1]), float(self.cmd[2])
+        z_ground = stair_surface_height(float(pos[0])) if self.stairs else 0.0
 
         lin_err2 = (vx - vx_cmd) ** 2 + (vy - vy_cmd) ** 2
         vel_reward = 2.0 * float(np.exp(-lin_err2 / 0.15))
-        yaw_reward = 1.0 * float(np.exp(-((wz - wz_cmd) ** 2) / 0.30))
-        upright_reward = 0.5 - 2.0 * (roll ** 2 + pitch ** 2)
-        height_penalty = -5.0 * ((z - 0.215) ** 2)
-        residual_pen = -0.08 * float(np.sum(action ** 2))
-        smooth_penalty = -0.10 * float(np.sum((action - self.prev_action) ** 2))
+        yaw_reward = 1.5 * float(np.exp(-((wz - wz_cmd) ** 2) / 0.15))
+        if self.stairs:
+            excess_pitch = max(0.0, abs(pitch) - 0.30)
+            upright_reward = 0.5 - 2.0 * (roll ** 2 + excess_pitch ** 2)
+        else:
+            # Penalize torso tilt + upper-body angular shake (wx, wy) + vertical bounce (vz)
+            upright_reward = (
+                0.5
+                - 3.0 * (roll ** 2 + pitch ** 2)
+                - 0.5 * (wx ** 2 + wy ** 2)
+                - 1.0 * (vz ** 2)
+            )
+        height_penalty = -5.0 * ((z - (z_ground + 0.215)) ** 2)
+        residual_pen = -0.06 * float(np.sum(action ** 2))
+        smooth_penalty = -0.15 * float(np.sum((action - self.prev_action) ** 2))
+
+        stair_reward = 0.0
+        if self.stairs:
+            # 1) Milestone reward for each new stair step climbed properly
+            cur_stair_idx = int(round(z_ground / 0.018))
+            if cur_stair_idx > self.highest_stair_idx:
+                stair_reward += 5.0 * (cur_stair_idx - self.highest_stair_idx)
+                self.highest_stair_idx = cur_stair_idx
+
+            # 2) Forward climb progress minus wrong-step (backward/lateral) penalty
+            wrong_step_pen = -2.0 * max(0.0, -vx) - 1.0 * abs(float(pos[1]))
+            # 3) Turning penalty (yaw angle + yaw rate)
+            yaw_angle = float(euler_ypr[0])
+            turn_pen = -1.5 * abs(yaw_angle) - 1.5 * (wz ** 2)
+            stair_reward += 1.2 * vx + wrong_step_pen + turn_pen
 
         reward = (
             vel_reward
@@ -291,11 +339,12 @@ class DingoResidualCoppeliaEnv(gym.Env):
             + height_penalty
             + residual_pen
             + smooth_penalty
+            + stair_reward
         )
 
-        terminated = bool(z < 0.11 or abs(roll) > 0.7 or abs(pitch) > 0.7)
+        terminated = bool((z - z_ground) < 0.10 or abs(roll) > 0.7 or abs(pitch) > 0.7)
         if terminated:
-            reward -= 10.0
+            reward -= 20.0 if self.stairs else 10.0
 
         truncated = bool(self.step_count >= self.max_steps)
         self.prev_action = action

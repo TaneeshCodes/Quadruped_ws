@@ -50,9 +50,10 @@ class CoppeliaROS2Bridge(Node):
 
         self.base_handle = self._find_base_handle()
         self.joint_handles = [self.sim.getObject('/' + j) for j in JOINT_ORDER]
+        self._init_robot_in_scene()
         dt = self.sim.getFloatParam(self.sim.floatparam_simulation_time_step)
         self.substeps = max(1, int(round(0.02 / max(dt, 1e-4))))
-        self._init_robot_in_scene()
+        self.get_logger().info(f'CoppeliaSim sim_dt={dt:.4f}s, substeps={self.substeps}')
 
         self.latest_cmd = list(REST_ANGLES)
         self.prev_cmd = list(REST_ANGLES)
@@ -84,6 +85,7 @@ class CoppeliaROS2Bridge(Node):
                 time.sleep(0.02)
 
         self.sim.setStepping(True)
+        self.sim.setFloatParam(self.sim.floatparam_simulation_time_step, 0.02)
 
         shapes = self.sim.getObjectsInTree(
             self.base_handle, self.sim.sceneobject_shape, 0

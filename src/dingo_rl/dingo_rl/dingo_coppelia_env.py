@@ -55,9 +55,7 @@ class DingoCoppeliaEnv(gym.Env):
         )
 
         self._connect()
-
-        dt = self.sim.getFloatParam(self.sim.floatparam_simulation_time_step)
-        self.substeps = max(1, int(round(0.02 / max(dt, 1e-4))))
+        self.substeps = 1
 
         self.step_count = 0
         self.prev_action = np.zeros(12, dtype=np.float32)
@@ -147,6 +145,9 @@ class DingoCoppeliaEnv(gym.Env):
                         time.sleep(0.02)
 
                 self.sim.setStepping(True)
+                self.sim.setFloatParam(self.sim.floatparam_simulation_time_step, 0.02)
+                dt = self.sim.getFloatParam(self.sim.floatparam_simulation_time_step)
+                self.substeps = max(1, int(round(0.02 / max(dt, 1e-4))))
 
                 self.sim.setObjectPosition(self.base_handle, -1, [0.0, 0.0, 0.25])
                 self.sim.setObjectOrientation(self.base_handle, -1, [0.0, 0.0, 0.0])

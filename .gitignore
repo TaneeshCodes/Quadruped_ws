@@ -1,4 +1,6 @@
 .rl_venv/
+.mjx_venv/
+dingo_audit_bundle.zip
 build/
 install/
 log/

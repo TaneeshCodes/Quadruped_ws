@@ -17,6 +17,7 @@ from dingo_control.Command import Command
 from dingo_control.Kinematics import four_legs_inverse_kinematics
 from dingo_control.State import State, BehaviorState
 from bno085_sim import SimulatedBNO085
+from stairs_helper import ensure_stairs
 
 DEFAULT_ZMQ_CLIENT_PATH = os.path.expanduser(
     '~/Downloads/CoppeliaSim_Edu_V4_11_0_rev2_Ubuntu24_04/programming/zmqRemoteApi/clients/python/src'
@@ -53,7 +54,7 @@ def joint_matrix_to_flat(joint_angles):
 class ResidualRLJoyCoppeliaNode(Node):
     """Combines Dingo's analytical IK/trot Controller with Residual RL in CoppeliaSim."""
 
-    def __init__(self, model_path, residual_scale=0.05):
+    def __init__(self, model_path, residual_scale=0.05, stairs=False):
         super().__init__('residual_rl_joy_coppelia')
 
         self.residual_scale = float(residual_scale)
@@ -67,6 +68,8 @@ class ResidualRLJoyCoppeliaNode(Node):
             )
 
         self.config = Configuration()
+        if stairs:
+            self.config.z_clearance = 0.065
         self.controller = Controller(self, self.config, four_legs_inverse_kinematics)
         self.state = State()
         self.state.foot_locations = (
@@ -81,19 +84,22 @@ class ResidualRLJoyCoppeliaNode(Node):
             pass
         self.sim = self.client.require('sim')
 
+        self.stairs = bool(stairs)
         self.base_handle = self._find_base_handle()
         self.joint_handles = [self.sim.getObject('/' + j) for j in JOINT_ORDER]
+        self.imu = SimulatedBNO085(dt=0.02, add_noise=False, use_latency=False)
+        self.act_dim = int(self.model.action_space.shape[0]) if self.model is not None else 12
+        self.prev_action = np.zeros(self.act_dim, dtype=np.float32)
+        self.filtered_action = np.zeros(self.act_dim, dtype=np.float32)
+        self._reset_robot()
         dt = self.sim.getFloatParam(self.sim.floatparam_simulation_time_step)
         self.substeps = max(1, int(round(0.02 / max(dt, 1e-4))))
-
-        self.imu = SimulatedBNO085(dt=0.02, add_noise=False, use_latency=False)
-        self._reset_robot()
+        self.get_logger().info(f'CoppeliaSim sim_dt={dt:.4f}s, substeps={self.substeps}')
 
         self.target_cmd = np.zeros(3, dtype=np.float32)
         self.smoothed_cmd = np.zeros(3, dtype=np.float32)
+        self.target_yaw = None
         self.prev_reset_btn = 0
-        self.prev_action = np.zeros(12, dtype=np.float32)
-        self.filtered_action = np.zeros(12, dtype=np.float32)
 
         self.joy_sub = self.create_subscription(Joy, '/joy', self._joy_cb, 10)
         self.timer = self.create_timer(1.0 / 50.0, self._tick)
@@ -117,6 +123,9 @@ class ResidualRLJoyCoppeliaNode(Node):
                 time.sleep(0.02)
 
         self.sim.setStepping(True)
+        self.sim.setFloatParam(self.sim.floatparam_simulation_time_step, 0.02)
+        if self.stairs:
+            ensure_stairs(self.sim)
         shapes = self.sim.getObjectsInTree(
             self.base_handle, self.sim.sceneobject_shape, 0
         )
@@ -141,17 +150,20 @@ class ResidualRLJoyCoppeliaNode(Node):
             self.config.default_stance
             + np.array([0.0, 0.0, self.state.height])[:, np.newaxis]
         )
-        self.prev_action = np.zeros(12, dtype=np.float32)
-        self.filtered_action = np.zeros(12, dtype=np.float32)
+        self.prev_action = np.zeros(self.act_dim, dtype=np.float32)
+        self.filtered_action = np.zeros(self.act_dim, dtype=np.float32)
+        self.target_yaw = None
         self.imu.reset()
         self.sim.startSimulation()
         for _ in range(3):
             self.sim.step()
 
     def _joy_cb(self, msg):
-        vx = float(msg.axes[1]) * 0.30 if len(msg.axes) > 1 else 0.0
-        vy = float(msg.axes[0]) * 0.15 if len(msg.axes) > 0 else 0.0
-        wz = float(msg.axes[3]) * 0.70 if len(msg.axes) > 3 else 0.0
+        raw_vx = float(msg.axes[1]) if len(msg.axes) > 1 and abs(msg.axes[1]) > 0.08 else 0.0
+        vx = raw_vx * 0.35
+        vy = 0.0
+        raw_wz = float(msg.axes[3]) if len(msg.axes) > 3 and abs(msg.axes[3]) > 0.08 else 0.0
+        wz = raw_wz * 1.00
         self.target_cmd = np.array([vx, vy, wz], dtype=np.float32)
 
         if len(msg.buttons) > 0:
@@ -182,16 +194,27 @@ class ResidualRLJoyCoppeliaNode(Node):
 
             command = Command()
             command.horizontal_velocity = np.array([self.smoothed_cmd[0], self.smoothed_cmd[1]])
-            command.yaw_rate = float(self.smoothed_cmd[2])
+
+            # BNO085 heading hold: keep walking straight when not turning
+            cur_yaw = float(euler_ypr[0])
+            if abs(self.smoothed_cmd[2]) > 0.03:
+                self.target_yaw = cur_yaw
+                command.yaw_rate = float(self.smoothed_cmd[2])
+            elif np.linalg.norm(command.horizontal_velocity) > 0.05:
+                if self.target_yaw is None:
+                    self.target_yaw = cur_yaw
+                yaw_err = float(np.arctan2(np.sin(self.target_yaw - cur_yaw), np.cos(self.target_yaw - cur_yaw)))
+                command.yaw_rate = float(np.clip(1.2 * yaw_err - 0.3 * float(gyro_b[2]), -0.5, 0.5))
+            else:
+                self.target_yaw = cur_yaw
+                command.yaw_rate = 0.0
+
             command.height = -0.20
 
             moving = (
                 np.linalg.norm(command.horizontal_velocity) > 0.05
                 or abs(command.yaw_rate) > 0.05
             )
-            self.controller.run(self.state, command)
-            q_base = joint_matrix_to_flat(self.state.joint_angles)
-
             if self.model is not None and moving:
                 q = np.array([self.sim.getJointPosition(h) for h in self.joint_handles], dtype=np.float32)
                 dq = np.array([self.sim.getJointVelocity(h) for h in self.joint_handles], dtype=np.float32)
@@ -200,7 +223,7 @@ class ResidualRLJoyCoppeliaNode(Node):
                     np.array([euler_ypr[2], euler_ypr[1]], dtype=np.float32),
                     lin_accel_b,
                     gyro_b,
-                    q - q_base,
+                    q - self.last_q_base if hasattr(self, 'last_q_base') else q - REST_ANGLES,
                     dq,
                     self.prev_action,
                     self.smoothed_cmd,
@@ -210,10 +233,21 @@ class ResidualRLJoyCoppeliaNode(Node):
                 action = np.clip(np.asarray(action, dtype=np.float32), -1.0, 1.0)
                 self.prev_action = action
                 self.filtered_action = 0.5 * action + 0.5 * self.filtered_action
-                targets = q_base + self.residual_scale * self.filtered_action
+
+                if self.act_dim >= 14:
+                    command.pitch = float(np.clip(0.25 * self.filtered_action[12], -0.30, 0.30))
+                    command.height = float(np.clip(-0.19 + 0.04 * self.filtered_action[13], -0.24, -0.14))
+
+                self.controller.run(self.state, command)
+                q_base = joint_matrix_to_flat(self.state.joint_angles)
+                self.last_q_base = q_base
+                targets = q_base + self.residual_scale * self.filtered_action[:12]
             else:
-                self.prev_action = np.zeros(12, dtype=np.float32)
-                self.filtered_action = np.zeros(12, dtype=np.float32)
+                self.controller.run(self.state, command)
+                q_base = joint_matrix_to_flat(self.state.joint_angles)
+                self.last_q_base = q_base
+                self.prev_action = np.zeros(self.act_dim, dtype=np.float32)
+                self.filtered_action = np.zeros(self.act_dim, dtype=np.float32)
                 targets = q_base
 
             for h, q_tgt in zip(self.joint_handles, targets):
@@ -238,10 +272,14 @@ def main():
     parser = argparse.ArgumentParser(description='Combined Analytical + Residual RL Xbox control')
     parser.add_argument('--model', type=str, default=default_model)
     parser.add_argument('--residual-scale', type=float, default=0.05)
+    parser.add_argument('--stairs', nargs='?', const='true', default='false')
     args, unknown = parser.parse_known_args()
 
+    use_stairs = str(args.stairs).lower() in ('1', 'true', 'yes')
     rclpy.init(args=unknown)
-    node = ResidualRLJoyCoppeliaNode(args.model, residual_scale=args.residual_scale)
+    node = ResidualRLJoyCoppeliaNode(
+        args.model, residual_scale=args.residual_scale, stairs=use_stairs
+    )
     try:
         rclpy.spin(node)
     except (KeyboardInterrupt, ExternalShutdownException):

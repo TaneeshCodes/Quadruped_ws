@@ -64,10 +64,10 @@ class InputInterface:
         self.previous_hop_toggle = hop_toggle
         self.previous_joystick_toggle = joystick_toggle
 
-        # Continuous commands (with 8% stick deadband and backward IK reach limit)
+        # Continuous commands (forward/back on Left Stick Y, turn on Right Stick X; strafe disabled)
         x_vel = deadband(msg.axes[1], 0.08) * self.config.max_x_velocity
         x_vel = float(np.clip(x_vel, -0.35, self.config.max_x_velocity))
-        y_vel = deadband(msg.axes[0], 0.08) * self.config.max_y_velocity
+        y_vel = 0.0
 
         self.developing_command.horizontal_velocity = np.round(
             np.array([x_vel, y_vel]), self.rounding_dp
