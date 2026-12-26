@@ -61,14 +61,13 @@ class CoppeliaROS2Bridge(Node):
             Float64MultiArray,
             '/dingo_position_controller/commands',
             self._cmd_callback,
-            10,
+            1,
         )
         self.joint_pub = self.create_publisher(JointState, '/joint_states', 10)
         self.imu_pub = self.create_publisher(Vector3, '/sim_imu_euler', 10)
-        self.timer = self.create_timer(1.0 / 50.0, self._tick)
 
         self.get_logger().info(
-            'CoppeliaSim ROS 2 bridge active. Listening on /dingo_position_controller/commands'
+            'CoppeliaSim ROS 2 bridge active (1:1 lock-stepped to /dingo_position_controller/commands)'
         )
 
     def _find_base_handle(self):
@@ -113,8 +112,9 @@ class CoppeliaROS2Bridge(Node):
     def _cmd_callback(self, msg):
         if len(msg.data) == 12:
             self.latest_cmd = [float(x) for x in msg.data]
+            self._step_sim()
 
-    def _tick(self):
+    def _step_sim(self):
         try:
             n_sub = max(1, self.substeps)
             for s in range(1, n_sub + 1):
